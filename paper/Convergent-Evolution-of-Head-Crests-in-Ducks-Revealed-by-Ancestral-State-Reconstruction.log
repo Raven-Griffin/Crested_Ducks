@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022) (preloaded format=pdflatex 2023.2.3)  7 DEC 2026 23:16
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022) (preloaded format=pdflatex 2023.2.3)  8 DEC 2026 00:15
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -571,24 +571,24 @@ onstruction.aux)
 \openout1 = `Convergent-Evolution-of-Head-Crests-in-Ducks-Revealed-by-Ancestral
 -State-Reconstruction.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 213.
-LaTeX Font Info:    ... okay on input line 213.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 213.
-LaTeX Font Info:    ... okay on input line 213.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 213.
-LaTeX Font Info:    ... okay on input line 213.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 213.
-LaTeX Font Info:    ... okay on input line 213.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 213.
-LaTeX Font Info:    ... okay on input line 213.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 213.
-LaTeX Font Info:    ... okay on input line 213.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 213.
-LaTeX Font Info:    ... okay on input line 213.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 213.
-LaTeX Font Info:    ... okay on input line 213.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 213.
-LaTeX Font Info:    ... okay on input line 213.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 220.
+LaTeX Font Info:    ... okay on input line 220.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 220.
+LaTeX Font Info:    ... okay on input line 220.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 220.
+LaTeX Font Info:    ... okay on input line 220.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 220.
+LaTeX Font Info:    ... okay on input line 220.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 220.
+LaTeX Font Info:    ... okay on input line 220.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 220.
+LaTeX Font Info:    ... okay on input line 220.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 220.
+LaTeX Font Info:    ... okay on input line 220.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 220.
+LaTeX Font Info:    ... okay on input line 220.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 220.
+LaTeX Font Info:    ... okay on input line 220.
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
 *geometry* verbose mode - [ preamble ] result:
@@ -654,18 +654,18 @@ Package caption Info: longtable package is loaded.
 Package: ltcaption 2021/01/08 v1.4c longtable captions (AR)
 )
 Package caption Info: End \AtBeginDocument code.
-LaTeX Info: Redefining \microtypecontext on input line 213.
-Package microtype Info: Applying patch `item' on input line 213.
-Package microtype Info: Applying patch `toc' on input line 213.
-Package microtype Info: Applying patch `eqnum' on input line 213.
-Package microtype Info: Applying patch `footnote' on input line 213.
+LaTeX Info: Redefining \microtypecontext on input line 220.
+Package microtype Info: Applying patch `item' on input line 220.
+Package microtype Info: Applying patch `toc' on input line 220.
+Package microtype Info: Applying patch `eqnum' on input line 220.
+Package microtype Info: Applying patch `footnote' on input line 220.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using protrusion set `basicmath'.
 Package microtype Info: Automatic font expansion enabled (level 2),
 (microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
 Package microtype Info: Using default expansion set `alltext-nott'.
-LaTeX Info: Redefining \showhyphens on input line 213.
+LaTeX Info: Redefining \showhyphens on input line 220.
 Package microtype Info: No adjustment of tracking.
 Package microtype Info: No adjustment of interword spacing.
 Package microtype Info: No adjustment of character kerning.
@@ -673,7 +673,7 @@ Package microtype Info: No adjustment of character kerning.
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
 (RS)
 )
-Package hyperref Info: Link coloring OFF on input line 213.
+Package hyperref Info: Link coloring OFF on input line 220.
 (/usr/local/texlive/2022/texmf-dist/tex/latex/hyperref/nameref.sty
 Package: nameref 2021-04-02 v2.47 Cross-referencing by name of section
 (/usr/local/texlive/2022/texmf-dist/tex/latex/refcount/refcount.sty
@@ -685,46 +685,46 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
 \c@section@level=\count326
 )
-LaTeX Info: Redefining \ref on input line 213.
-LaTeX Info: Redefining \pageref on input line 213.
-LaTeX Info: Redefining \nameref on input line 213.
+LaTeX Info: Redefining \ref on input line 220.
+LaTeX Info: Redefining \pageref on input line 220.
+LaTeX Info: Redefining \nameref on input line 220.
 
 Class apa6 Warning: Abstract not defined.
 
 LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 2
-15.
+22.
 (/usr/local/texlive/2022/texmf-dist/tex/latex/lm/ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OML+lmm on input line 2
-15.
+22.
 (/usr/local/texlive/2022/texmf-dist/tex/latex/lm/omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-215.
+222.
 (/usr/local/texlive/2022/texmf-dist/tex/latex/lm/omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
-215.
+222.
 (/usr/local/texlive/2022/texmf-dist/tex/latex/lm/omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <12> on input line 215.
+(Font)              <12> on input line 222.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 215.
+(Font)              <8> on input line 222.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 215.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 215
+(Font)              <6> on input line 222.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 222
 .
 (/usr/local/texlive/2022/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 ) (/usr/local/texlive/2022/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 215
+LaTeX Font Info:    Trying to load font information for U+msb on input line 222
 .
 (/usr/local/texlive/2022/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
@@ -735,63 +735,86 @@ File: mt-eur.cfg 2006/07/31 v1.1 microtype config. file: AMS Euler Roman (RS)
 ) [1{/usr/local/texlive/2022/texmf-var/fonts/map/pdftex/updmap/pdftex.map}
 
 ]
+Underfull \vbox (badness 8113) has occurred while \output is active []
+
+[2]
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 2
+35.
+(/usr/local/texlive/2022/texmf-dist/tex/latex/lm/t1lmtt.fd
+File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+[3] [4] [5] [6]
 <Convergent-Evolution-of-Head-Crests-in-Ducks-Revealed-by-Ancestral-State-Recon
-struction_files/figure-latex/fig-tree-1.pdf, id=11, 404.51125pt x 486.81876pt>
+struction_files/figure-latex/fig-tree-1.pdf, id=50, 404.51125pt x 486.81876pt>
 File: Convergent-Evolution-of-Head-Crests-in-Ducks-Revealed-by-Ancestral-State-
 Reconstruction_files/figure-latex/fig-tree-1.pdf Graphic file (type pdf)
 <use Convergent-Evolution-of-Head-Crests-in-Ducks-Revealed-by-Ancestral-State-R
 econstruction_files/figure-latex/fig-tree-1.pdf>
 Package pdftex.def Info: Convergent-Evolution-of-Head-Crests-in-Ducks-Revealed-
 by-Ancestral-State-Reconstruction_files/figure-latex/fig-tree-1.pdf  used on in
-put line 238.
+put line 271.
 (pdftex.def)             Requested size: 404.51025pt x 486.81757pt.
-<../figures/fig_gain_branches_run2.pdf, id=12, 650.43pt x 794.97pt>
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+[7 <./Convergent-Evolution-of-Head-Crests-in-Ducks-Revealed-by-Ancestral-State-
+Reconstruction_files/figure-latex/fig-tree-1.pdf>] [8]
+<../figures/fig_gain_branches_run2.pdf, id=76, 650.43pt x 794.97pt>
 File: ../figures/fig_gain_branches_run2.pdf Graphic file (type pdf)
 <use ../figures/fig_gain_branches_run2.pdf>
 Package pdftex.def Info: ../figures/fig_gain_branches_run2.pdf  used on input l
-ine 311.
+ine 348.
 (pdftex.def)             Requested size: 469.75502pt x 574.16112pt.
 
-LaTeX Warning: Float too large for page by 5.72354pt on input line 312.
+LaTeX Warning: Float too large for page by 5.72354pt on input line 349.
 
-<../figures/fig2_asr_run2.pdf, id=13, 1084.05pt x 722.7pt>
+[9] [10 <../figures/fig_gain_branches_run2.pdf>]
+<../figures/fig2_asr_run2.pdf, id=99, 1084.05pt x 722.7pt>
 File: ../figures/fig2_asr_run2.pdf Graphic file (type pdf)
 <use ../figures/fig2_asr_run2.pdf>
-Package pdftex.def Info: ../figures/fig2_asr_run2.pdf  used on input line 349.
+Package pdftex.def Info: ../figures/fig2_asr_run2.pdf  used on input line 390.
 (pdftex.def)             Requested size: 469.75502pt x 313.16995pt.
-<../figures/fig4_net_gains.pdf, id=14, 722.7pt x 433.62pt>
+[11]
+<../figures/fig4_net_gains.pdf, id=108, 722.7pt x 433.62pt>
 File: ../figures/fig4_net_gains.pdf Graphic file (type pdf)
 <use ../figures/fig4_net_gains.pdf>
-Package pdftex.def Info: ../figures/fig4_net_gains.pdf  used on input line 355.
+Package pdftex.def Info: ../figures/fig4_net_gains.pdf  used on input line 398.
 
 (pdftex.def)             Requested size: 375.80544pt x 225.48369pt.
+[12 <../figures/fig2_asr_run2.pdf>]
+Underfull \vbox (badness 5607) has occurred while \output is active []
 
-Underfull \vbox (badness 4303) has occurred while \output is active []
+[13 <../figures/fig4_net_gains.pdf>] [14] [15]
+Underfull \vbox (badness 1028) has occurred while \output is active []
 
-[2] [3 <./Convergent-Evolution-of-Head-Crests-in-Ducks-Revealed-by-Ancestral-St
-ate-Reconstruction_files/figure-latex/fig-tree-1.pdf>] [4 <../figures/fig_gain_
-branches_run2.pdf>] [5 <../figures/fig2_asr_run2.pdf> <../figures/fig4_net_gain
-s.pdf>] [6] [7] AED endfloat: Processing end Figures and Tables [8]
+[16] AED endfloat: Processing end Figures and Tables [17]
 (./Convergent-Evolution-of-Head-Crests-in-Ducks-Revealed-by-Ancestral-State-Rec
 onstruction.aux) ) 
 Here is how much of TeX's memory you used:
- 18075 strings out of 478268
- 298871 string characters out of 5846348
- 649188 words of memory out of 5000000
- 35867 multiletter control sequences out of 15000+600000
- 509373 words of font info for 89 fonts, out of 8000000 for 9000
+ 18206 strings out of 478268
+ 300688 string characters out of 5846348
+ 646232 words of memory out of 5000000
+ 35924 multiletter control sequences out of 15000+600000
+ 512126 words of font info for 113 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 74i,11n,77p,2326b,560s stack positions out of 10000i,1000n,20000p,200000b,200000s
-{/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/lm/lm-ec.
-enc}</usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></usr/
-local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmr12.pfb></usr/local/texli
-ve/2022/texmf-dist/fonts/type1/public/lm/lmr8.pfb></usr/local/texlive/2022/texm
-f-dist/fonts/type1/public/lm/lmri12.pfb>
+ 74i,11n,77p,2326b,558s stack positions out of 10000i,1000n,20000p,200000b,200000s
+{/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/lm/lm-rm.
+enc}{/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/
+local/texlive/2022/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}{/usr/local/texlive/
+2022/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}</usr/local/texlive/2022/texmf
+-dist/fonts/type1/public/lm/lmbx12.pfb></usr/local/texlive/2022/texmf-dist/font
+s/type1/public/lm/lmmi12.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/pu
+blic/lm/lmr12.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmr
+8.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmri12.pfb></us
+r/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmsy8.pfb></usr/local/tex
+live/2022/texmf-dist/fonts/type1/public/lm/lmtt12.pfb>
 Output written on Convergent-Evolution-of-Head-Crests-in-Ducks-Revealed-by-Ance
-stral-State-Reconstruction.pdf (8 pages, 221531 bytes).
+stral-State-Reconstruction.pdf (17 pages, 288723 bytes).
 PDF statistics:
- 194 PDF objects out of 1000 (max. 8388607)
- 165 compressed objects within 2 object streams
- 42 named destinations out of 1000 (max. 500000)
- 20637 words of extra memory for PDF output out of 20736 (max. 10000000)
+ 288 PDF objects out of 1000 (max. 8388607)
+ 241 compressed objects within 3 object streams
+ 65 named destinations out of 1000 (max. 500000)
+ 20645 words of extra memory for PDF output out of 20736 (max. 10000000)
 

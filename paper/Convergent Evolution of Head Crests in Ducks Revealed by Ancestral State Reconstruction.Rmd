@@ -4,18 +4,19 @@ shorttitle        : "DUCK CREST EVOLUTION"
 
 author:
   - name          : "Raven Griffin"
+    affiliation   : "1"
+    corresponding : yes
+    email         : "your.email@charlotte.edu"
     address       : "University of North Carolina at Charlotte"
 
 affiliation:
   - id            : "1"
     institution   : "University of North Carolina at Charlotte"
 
+authornote: |
+  Final project for BINF 6205/8205, Fall 2026.
 
-
-
-
-keywords          : "ancestral state reconstruction, Anatidae, convergent evolution, crest, mitochondrial genome, stochastic character mapping"
-
+wordcount         : "X"
 
 bibliography      : ["r-references.bib", "ducks.bib"]
 
@@ -45,51 +46,51 @@ set.seed(42)
 knitr::opts_chunk$set(cache.extra = knitr::rand_seed)
 ```
 
-<!-- INTRODUCTION: no heading in papaja; just write the paragraphs here -->
+A head crest is a tuft of elongated feathers on the crown or nape of a bird. Crests occur in many unrelated groups of birds, from cockatoos to chickens to ducks, making them a useful trait for asking whether a visible feature evolved once or multiple times. Ancestral state reconstruction (ASR) addresses this question by mapping a trait onto a phylogeny and estimating the most likely state of each ancestor with the assumption of neutral evolution [@huelsenbeck2003]. If crested species share a crested ancestor, the trait evolved once; if crested species are separated by uncrested ancestors, it evolved repeatedly.
 
-<!-- P1: what crests are; found in many unrelated birds; ASR can test one origin vs many -->
+The genetic basis of crests differs among birds. In chickens, the crest is associated with ectopic expression of *HOXC8* in cranial skin [@wang2012]. In domestic rock pigeons and ringneck doves, crests are associated with different mutations in the same gene, *EphB2* [@shapiro2013; @vickrey2015]. In domestic ducks, a crested breed carries a likely causal variant in the 5$'$ UTR of *TAS2R40*, a taste receptor gene [@chang2023]. The domestic duck crest is also unusual because it sits on a soft-tissue cushion over an incompletely closed skull, and crested domestic ducks show higher mortality and poorer coordination than uncrested ducks [@chang2023]. Similar-looking crests can therefore arise through very different genetic routes.
 
-<!-- P2: different genes in different birds: HOXC8 chickens [@wang2012], EphB2 pigeons/doves [@shapiro2013; @vickrey2015], TAS2R40 domestic ducks + skull defect [@chang2023] -->
+Crests also occur in many wild ducks. Examples include the Mandarin Duck (*Aix galericulata*) and Wood Duck (*A. sponsa*), the Tufted Duck (*Aythya fuligula*), the Red-crested Pochard (*Netta rufina*), the Falcated Duck (*Mareca falcata*), the Crested Duck (*Lophonetta specularioides*), and several mergansers (*Mergus*, *Lophodytes*, *Mergellus*). These species belong to different tribes of Anatidae, including perching ducks, diving ducks, dabbling ducks and sea ducks. ASR has been used in ducks to study other plumage traits, such as sexual dichromatism [@omland1997], but to my knowledge the evolutionary history of head crests in ducks has not been reconstructed.
 
-<!-- P3: crested wild ducks across tribes; ASR used in ducks before [@omland1997] but not for crests -->
-
-<!-- P4: question, hypothesis (repeated gains), test of coding and taxon sampling -->
-
+Here I ask whether head crests evolved once in ducks and were later lost, or evolved independently several times. Because crested species are scattered across distantly related tribes and crests in other birds arise through different genes, I predicted that crests would be reconstructed as repeated (independent gains). I also tested whether this conclusion depends on how the trait is coded, by comparing a binary coding with a three-state coding that distinguishes crests in one sex from crests in both sexes. Finally, I tested whether the conclusion depends on taxon sampling, by repeating the analysis after adding five crested species that were missing from the first dataset.
 
 # Methods
 
 ## Data collection
 
-<!-- NCBI RefSeq search, 42 records, duplicates removed, Tadorna tadorna excluded, 39 species, outgroup -->
+Complete mitochondrial genomes were downloaded from NCBI Nucleotide, using the search `Anatidae[Organism] AND mitochondrion[Filter] AND refseq[Filter] AND "complete genome"[Title]`. This returned 42 records. Two subspecies duplicates were removed (*Anser albifrons frontalis*, NC_039888.1; *Cygnus columbianus bewickii*, NC_017604.1), leaving one genome per species. The record for *Tadorna tadorna* (NC_024750.1) was also excluded. It had the same length as the *Anas platyrhynchos* genome (16,604 bp), shared about 99% of its 20-bp subsequences with it, grouped inside *Anas* in a preliminary tree, and returned *Anas* sequences as its top BLAST hits, so it was treated as a misidentified sample. When comparing it with Anas platyrhyncos the genomes were the exact same. The first dataset (run 1) therefore contained 39 species. The Lesser Whistling Duck (*Dendrocygna javanica*) was used as the outgroup. They diverged early from all other Anatidae, about 53 million years ago, and recent genomic work places them outside the clade containing geese, swans and true ducks [@wang2026].
 
 ## Additional taxa
 
-<!-- 2 complete GenBank genomes + cytb/ND2 for Aix sponsa, Mergellus albellus; ND2 for Lophonetta; 44 species -->
+For five of the crested species RefSeq genomes were lacking, so a second dataset (run 2) was assembled to include them. Complete GenBank genomes were added for the Hooded Merganser (*Lophodytes cucullatus*, MW849287.1) and the Red-breasted Merganser (*Mergus serrator*, MW849285.1). For the Wood Duck (*Aix sponsa*) and Smew (*Mergellus albellus*), cytochrome *b* and ND2 sequences were added, with both genes for each species taken from the same voucher specimen (*A. sponsa*: EU585605.1, EU585668.1; *M. albellus*: EU585653.1, EU585716.1). These two genes are widely used in Anatidae phylogenetics [@gonzalez2009]. For the Crested Duck, only ND2 was available (AF059162.1). Run 2 contained 44 species.
 
 ## Genome rotation
 
-<!-- different start points, A. nyroca 37% gaps, common 12S anchor -->
+Circular mitochondrial genomes in GenBank do not all begin at the same position. In this dataset, several genomes were offset by about 1,000 bp, the swans and *Dendrocygna* by about 3,000 bp, and *Aythya nyroca* by about 8,000 bp. In a first alignment, these offsets split genomes into misaligned blocks; *A. nyroca*, for example, was 37% gaps after trimming. All genomes were therefore rotated to a common start point, 400 bp upstream of a conserved 60-bp anchor in the 12S rRNA gene taken from *Aythya fuligula*. The anchor was located in each genome by minimum mismatch, and its placement was confirmed with a second anchor further downstream. After rotation, *A. nyroca* had 0.01% gaps.
 
 ## Alignment and phylogenetic inference
 
-<!-- MAFFT FFT-NS-i [@katoh2013]; --addfragments; trimAl [@capella2009]; IQ-TREE [@minh2020], ModelFinder [@kalyaanamoorthy2017], UFBoot [@hoang2018] -->
+Genomes were aligned with MAFFT v7.526 using the iterative FFT-NS-i strategy [@katoh2013]. For run 2, the 41 complete genomes were aligned first, and the cytochrome *b* and ND2 sequences were then added to this alignment with MAFFT's `--addfragments --keeplength` option, so that the existing columns were not changed. The two genes of each species were merged into a single row, with the rest of the genome coded as missing data. Poorly aligned and gap-rich columns, mainly in the control region, were removed with trimAl using the `-automated1` setting [@capella2009]. The run 1 alignment was [untrimmed] bp before and [trimmed] bp after trimming; the run 2 alignment was [untrimmed] bp before and [trimmed] bp after trimming.
+
+Maximum-likelihood trees were inferred in IQ-TREE [@minh2020]. The substitution model was selected by ModelFinder under the Bayesian Information Criterion [@kalyaanamoorthy2017], and node support was estimated with 1,000 ultrafast bootstrap replicates [@hoang2018]. Ultrafast bootstrap values of 95 or higher were treated as strong support. Trees were rooted on *Dendrocygna javanica*, the outgroup.
 
 ## Trait coding
 
-<!-- source; binary; three-state; why "one sex" -->
+Crest presence was coded for every species from [plumage source]. A crest was defined as elongated head feathers forming a tuft, crest or mane. The trait was coded in two ways. In the binary coding, each species was scored as uncrested (0) or crested in either sex (1). In the three-state coding, each species was scored as uncrested (0), crested in one sex only (1), or crested in both sexes (2). The middle state was defined as one sex rather than males only, because the Common Merganser (*Mergus merganser*) has a crest in the female but not the male. Run 1 included 9 crested species (3 with a crest in one sex), and run 2 included 14 (3 with a crest in one sex).
 
 ## Ancestral state reconstruction
 
-<!-- fitMk ER/SYM/ARD, AIC; ace; make.simmap [@huelsenbeck2003], 500 maps; net gains; branch lengths in substitutions -->
-
-We used `r cite_r("r-references.bib")` for all analyses.
-
+All reconstructions were run in R using the ape and phytools packages. For each run and coding, continuous-time Markov (Mk) models were fit to the crest data with `fitMk`: equal rates (ER) and all rates different (ARD) for the binary coding, and ER, symmetric (SYM) and ARD for the three-state coding. Models were compared by the Akaike Information Criterion (AIC), and the simplest model within 2 AIC units of the best was selected. Marginal ancestral states were estimated under the selected model with `ace`. The number and location of crest gains were estimated from 500 stochastic character maps per analysis [@huelsenbeck2003]. Because stochastic maps can place a gain followed by a loss on the same long branch, gains were counted as net gains: branches that begin uncrested and end crested. Branch lengths were in expected substitutions per site, not time. We used `r cite_r("r-references.bib")` for all analyses.
 
 # Results
 
 ## Phylogeny
 
-<!-- groups recovered, support, placement of added species, backbone 67 -> 91, RF = 0 -->
+The 44-species tree recovered the major groups of Anatidae with strong support (Figure \@ref(fig:fig-tree)). Geese and swans formed one clade (100), separate from the true ducks. Within true ducks, the dabbling ducks (*Anas* and *Mareca*), the diving ducks (*Aythya*, *Netta* and *Asarcornis*), the sea ducks including all mergansers, and a clade of *Aix*, *Cairina* and *Tadorna ferruginea* (98) were each recovered. The best-fit substitution model was [model]. Most nodes had 94--100% ultrafast bootstrap support. The weakest nodes were *Clangula* + *Somateria* (58), *Mergus merganser* + *M. octosetaceus* (68) and the placement of *Lophonetta specularioides* next to *Anas clypeata* (61).
+
+The five added species were placed with their expected relatives. The Wood Duck was sister to the Mandarin (100). The Red-breasted Merganser fell within *Mergus* (100), the Hooded Merganser was sister to *Mergus* (92), and the Smew was sister to both (100). Adding these species raised support for the backbone joining the major true-duck lineages from 67 in run 1 to 91 in run 2. The two trees had identical topologies for the 39 shared species (normalized Robinson--Foulds distance = 0).
+
+Several sequences failed IQ-TREE's composition $\chi^2$ test: *Cygnus columbianus*, *C. cygnus*, *Dendrocygna javanica* and *Mergus australis*, as well as the three species represented only by cytochrome *b* and/or ND2, which had 87--93% missing data. All were retained because each was placed with its expected relatives.
 
 ```{r fig-tree, fig.cap = "Maximum-likelihood tree of 44 Anatidae species, rooted on \\emph{Dendrocygna javanica}. Node values are ultrafast bootstrap support (1,000 replicates).", fig.height = 9, fig.width = 7}
 tree <- read.tree("../run2/run2_44.treefile")
@@ -102,7 +103,7 @@ add.scale.bar(cex = 0.6)
 
 ## Model selection
 
-<!-- ER best in all analyses -->
+ER was preferred over ARD for the binary coding ($\Delta$AIC = 0.88), and over SYM ($\Delta$AIC = 3.61) and ARD ($\Delta$AIC = 5.06) for the three-state coding. Run 1 gave the same result (binary: $\Delta$AIC to ARD = 1.93; three-state: $\Delta$AIC to SYM = 2.40, to ARD = 5.40).
 
 ```{r tab-aic, results = "asis"}
 apa_table(res$aic_all,
@@ -112,9 +113,7 @@ apa_table(res$aic_all,
 
 ## Number and location of crest gains
 
-<!-- 6.41 / 6.22 net gains, range 6-8; 4 recent + 2 deep gains with percentages -->
-
-Stochastic mapping inferred `r res$gain_tab$net_gains[3]` net gains under binary coding and `r res$gain_tab$net_gains[4]` under three-state coding in the 44-species analysis.
+Stochastic mapping inferred about six independent crest gains (Table \@ref(tab:tab-gains)). In run 2, the mean number of net gains was `r res$gain_tab$net_gains[3]` under binary coding and `r res$gain_tab$net_gains[4]` under three-state coding, with a 95% range of 6--8 in both. Every one of the 500 maps contained at least six gains. Losses were rare, averaging 1.06--1.77 per map. In run 1, the mean number of net gains was `r res$gain_tab$net_gains[1]` (binary) and `r res$gain_tab$net_gains[2]` (three-state), with a 95% range of 5--6.
 
 ```{r tab-gains, results = "asis"}
 apa_table(res$gain_tab,
@@ -122,13 +121,17 @@ apa_table(res$gain_tab,
           note = "All gains count every change to a crested state; net gains count only branches that begin uncrested and end crested. Net 95 is the 95 percent range of net gains.")
 ```
 
+The gains fell on six branches (Figure \@ref(fig:fig-gains)). Four were on terminal branches leading to single species, each nested among uncrested relatives: the Falcated Duck (100% of maps), the Tufted Duck (99%), the Red-crested Pochard (99%) and the Crested Duck (98%). Two were on internal branches leading to groups of crested species: the ancestor of *Aix* and *Cairina* (76%), and the ancestor of all mergansers, including the Smew, the Hooded Merganser and *Mergus* (70%).
+
 ```{r fig-gains, fig.cap = "Branches with crest gains in the 44-species tree. Red branches carry a net gain in at least 25 percent of 500 stochastic maps; percentages give the proportion of maps. Crested species are shown in orange.", out.width = "100%"}
 knitr::include_graphics("../figures/fig_gain_branches_run2.pdf")
 ```
 
 ## Ancestral states
 
-<!-- root, true ducks, mergansers, Aix, Aix + Cairina; three-state details -->
+The deep ancestors of the tree were reconstructed as uncrested (Table \@ref(tab:tab-nodes), Figure \@ref(fig:fig-asr)). Under binary coding, the probability of a crest was 0.049 at the root, 0.004 at the ancestor of true ducks, 0.010 at the ancestor of the diving ducks and 0.005 at the ancestor of the sea ducks. In contrast, the ancestor of all mergansers had a crest with a probability of 0.870, and the *Mergus* ancestor with a probability of 0.999. The ancestor of *Aix* was crested with a probability of 0.931, and the ancestor of *Aix* + *Cairina* with a probability of 0.793.
+
+The three-state coding gave the same pattern and added information about which sexes were crested. The ancestors of the mergansers (0.927), *Aix* (0.975) and *Aix* + *Cairina* (0.884) were most likely crested in both sexes. Gains led directly to a crest in both sexes 4.55 times per map on average, and directly to a crest in one sex 2.43 times, corresponding to the male-only crests of the Red-crested Pochard and Falcated Duck. Changes from a crest in both sexes to a crest in one sex occurred 1.19 times on average, corresponding to the female-only crest of the Common Merganser within the otherwise both-sexes-crested mergansers.
 
 ```{r tab-nodes, results = "asis"}
 apa_table(as.data.frame(res$nodes_bin),
@@ -136,37 +139,39 @@ apa_table(as.data.frame(res$nodes_bin),
           note = "NA indicates that the node's species were not included in run 1.")
 ```
 
-```{r fig-asr, fig.cap = "Ancestral state reconstruction of head crests under (A) binary and (B) three-state coding. Pie charts show the marginal probability of each state at each node.", out.width = "100%"}
+```{r fig-asr, fig.cap = "Ancestral state reconstruction of head crests in the 44-species tree under (A) binary and (B) three-state coding. Pie charts show the marginal probability of each state at each node.", out.width = "100%"}
 knitr::include_graphics("../figures/fig2_asr_run2.pdf")
 ```
 
 ## Effect of taxon sampling
 
-<!-- run 1 vs run 2: +1 gain (Lophonetta), Aix + Cairina 57% -> 76%, merganser gain deeper, RF = 0 -->
+Adding five crested species increased the number of net gains by about one and clarified the deep gains (Figure \@ref(fig:fig-netgains)). The additional gain was the Crested Duck, a lineage absent from run 1. In run 1, the stochastic maps were divided between a single gain at the base of *Aix* + *Cairina* (57%) and separate gains in the Mandarin and the Muscovy (35% each). With the Wood Duck added, the single shared gain rose to 76%, and the probability that the *Aix* + *Cairina* ancestor was crested rose from 0.645 to 0.793. In run 1, the merganser gain was placed at the base of *Mergus* (88%); in run 2, with the Smew and Hooded Merganser added, it moved deeper, to the base of all mergansers (70%).
 
 ```{r fig-netgains, fig.cap = "Number of net crest gains across 500 stochastic maps for each run and trait coding.", out.width = "80%"}
 knitr::include_graphics("../figures/fig4_net_gains.pdf")
 ```
 
-
 # Discussion
 
-<!-- P1: main finding, 6 independent gains -->
+Head crests in ducks evolved repeatedly rather than once. The ancestor of all true ducks was reconstructed as uncrested with near certainty, and crests arose independently on about six branches. Four of these gains occurred in single species surrounded by uncrested relatives (the Falcated Duck, Tufted Duck, Red-crested Pochard and Crested Duck), and two occurred in ancestors of crested groups (the mergansers, and *Aix* with *Cairina*). This supports the prediction that crests in ducks are a convergent trait.
 
-<!-- P2: robust to coding; three-state details -->
+The result was robust to how the crest was defined. Binary and three-state coding gave nearly the same number of gains (6.41 and 6.22) and the same reconstructed state at every key node. The three-state coding added detail without changing the conclusion. Male-only crests in the Red-crested Pochard and Falcated Duck arose directly from uncrested ancestors, whereas the female-only crest of the Common Merganser was derived from a merganser ancestor that was crested in both sexes. One-sex crests therefore arose by at least two different routes.
 
-<!-- P3: taxon sampling -->
+Adding five crested species changed the details but not the main conclusion. The tree topology for the shared species did not change, and support for the backbone of the tree increased. The one extra gain came from a new lineage, the Crested Duck, rather than from splitting an existing gain. The new species also clarified the deep gains: the Wood Duck strengthened the case for a single gain in *Aix* (possibly shared with *Cairina*), and the Smew and Hooded Merganser placed the merganser gain at the base of the whole merganser clade. Including more crested lineages therefore made the reconstruction more precise rather than overturning it.
 
-<!-- P4: link to genetics (HOXC8, EphB2, TAS2R40) -->
+The repeated gains of crests in ducks parallel what is known from other birds. Chickens, pigeons and doves, and domestic ducks all have crests, but through different genes: *HOXC8* [@wang2012], *EphB2* [@shapiro2013; @vickrey2015] and *TAS2R40* [@chang2023]. Even within columbids, crests in two species are associated with different mutations in the same gene [@vickrey2015]. It is therefore plausible that the six crest gains in wild ducks also arose through different genetic mechanisms. Whether any wild crested duck carries variation in *TAS2R40* is untested, and the skull defect seen in crested domestic ducks has not been reported in wild species, which suggests that wild crests may have a different basis.
 
 ## Limitations
 
-<!-- trait coding, few crested species, mitochondrial tree, missing data, moderate support for deep gains, branch lengths not in time [@omland1997] -->
+Several limitations should be considered. First, crest coding was based on plumage descriptions, and some species are borderline, such as the bushy crown of the Red-crested Pochard; any coding error is carried into the reconstruction, although testing two codings partly addresses this. Second, only 14 crested species were included, so transition rates are estimated from few changes, and more complex models could not be distinguished from the equal-rates model. Third, the tree is based on mitochondrial DNA, which records a single maternal history; because hybridization is common in ducks [@gonzalez2009], a few relationships may differ from the species tree. Fourth, three species were represented only by cytochrome *b* and/or ND2, so their branch lengths were estimated from fewer sites, and the exact placement of the Crested Duck was weakly supported. Fifth, the two deep gains were only moderately supported (70--76%), so it remains uncertain whether each was a single event. Finally, branch lengths were in substitutions rather than time, so the gains cannot be dated, and ASR can be misleading when its assumptions are not met [@omland1997].
+
+## Future work
+
+Future studies could add the remaining crested ducks, use nuclear or genome-scale data to build a species tree, and use a time-calibrated tree to date when each crest arose. Comparing crested and uncrested species could also test whether crests are associated with courtship displays or habitat. Finally, sequencing *TAS2R40* and other candidate genes in wild crested ducks could test whether the independent gains share a genetic mechanism.
 
 ## Conclusions
 
-<!-- 2-3 sentences -->
-
+Ancestral state reconstruction on a mitochondrial phylogeny of 44 Anatidae species shows that head crests evolved about six times independently, from an uncrested ancestor, with few losses. This result held under two trait codings and two taxon samplings. Head crests in ducks are therefore a repeatedly evolved trait, consistent with the convergent evolution of crests seen in other birds.
 
 \newpage
 
