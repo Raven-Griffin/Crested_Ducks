@@ -338,7 +338,15 @@ dev.off()
 pdf("fig5_densitymap_run2.pdf", width = 8, height = 10)
 plot(dmap, fsize = c(0.55, 0.8), lwd = 4, outline = TRUE)
 dev.off()
+
+saveRDS(list(run1 = run1, run2 = run2,
+             r1_bin = r1_bin, r1_multi = r1_multi,
+             r2_bin = r2_bin, r2_multi = r2_multi,
+             aic_all = aic_all, gain_tab = gain_tab,
+             nodes_bin = nodes_bin),
+        "duck_results.rds")
 ```
+
 
 # Session info
 

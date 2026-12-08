@@ -1,0 +1,176 @@
+---
+title             : "Convergent Evolution of Head Crests in Ducks Revealed by Ancestral State Reconstruction"
+shorttitle        : "DUCK CREST EVOLUTION"
+
+author:
+  - name          : "Raven Griffin"
+    address       : "University of North Carolina at Charlotte"
+
+affiliation:
+  - id            : "1"
+    institution   : "University of North Carolina at Charlotte"
+
+
+
+
+
+keywords          : "ancestral state reconstruction, Anatidae, convergent evolution, crest, mitochondrial genome, stochastic character mapping"
+
+
+bibliography      : ["r-references.bib", "ducks.bib"]
+
+floatsintext      : yes
+linenumbers       : no
+draft             : no
+mask              : no
+
+figurelist        : no
+tablelist         : no
+footnotelist      : no
+
+classoption       : "man"
+output            : papaja::apa6_pdf
+---
+
+```{r setup, include = FALSE}
+library("papaja")
+library("ape")
+r_refs("r-references.bib")
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+res <- readRDS("duck_results.rds")
+```
+
+```{r analysis-preferences}
+set.seed(42)
+knitr::opts_chunk$set(cache.extra = knitr::rand_seed)
+```
+
+<!-- INTRODUCTION: no heading in papaja; just write the paragraphs here -->
+
+<!-- P1: what crests are; found in many unrelated birds; ASR can test one origin vs many -->
+
+<!-- P2: different genes in different birds: HOXC8 chickens [@wang2012], EphB2 pigeons/doves [@shapiro2013; @vickrey2015], TAS2R40 domestic ducks + skull defect [@chang2023] -->
+
+<!-- P3: crested wild ducks across tribes; ASR used in ducks before [@omland1997] but not for crests -->
+
+<!-- P4: question, hypothesis (repeated gains), test of coding and taxon sampling -->
+
+
+# Methods
+
+## Data collection
+
+<!-- NCBI RefSeq search, 42 records, duplicates removed, Tadorna tadorna excluded, 39 species, outgroup -->
+
+## Additional taxa
+
+<!-- 2 complete GenBank genomes + cytb/ND2 for Aix sponsa, Mergellus albellus; ND2 for Lophonetta; 44 species -->
+
+## Genome rotation
+
+<!-- different start points, A. nyroca 37% gaps, common 12S anchor -->
+
+## Alignment and phylogenetic inference
+
+<!-- MAFFT FFT-NS-i [@katoh2013]; --addfragments; trimAl [@capella2009]; IQ-TREE [@minh2020], ModelFinder [@kalyaanamoorthy2017], UFBoot [@hoang2018] -->
+
+## Trait coding
+
+<!-- source; binary; three-state; why "one sex" -->
+
+## Ancestral state reconstruction
+
+<!-- fitMk ER/SYM/ARD, AIC; ace; make.simmap [@huelsenbeck2003], 500 maps; net gains; branch lengths in substitutions -->
+
+We used `r cite_r("r-references.bib")` for all analyses.
+
+
+# Results
+
+## Phylogeny
+
+<!-- groups recovered, support, placement of added species, backbone 67 -> 91, RF = 0 -->
+
+```{r fig-tree, fig.cap = "Maximum-likelihood tree of 44 Anatidae species, rooted on \\emph{Dendrocygna javanica}. Node values are ultrafast bootstrap support (1,000 replicates).", fig.height = 9, fig.width = 7}
+tree <- read.tree("run2_44.treefile")
+tree <- root(tree, "Dendrocygna_javanica", resolve.root = TRUE, edgelabel = TRUE)
+tree <- ladderize(tree, right = FALSE)
+plot(tree, cex = 0.6, label.offset = 0.002, font = 3)
+nodelabels(tree$node.label, frame = "none", adj = c(1.15, -0.4), cex = 0.5)
+add.scale.bar(cex = 0.6)
+```
+
+## Model selection
+
+<!-- ER best in all analyses -->
+
+```{r tab-aic, results = "asis"}
+apa_table(res$aic_all,
+          caption = "Model comparison by AIC for each run and trait coding.",
+          note = "ER = equal rates; SYM = symmetric; ARD = all rates different. The simplest model within 2 AIC units of the best was selected.")
+```
+
+## Number and location of crest gains
+
+<!-- 6.41 / 6.22 net gains, range 6-8; 4 recent + 2 deep gains with percentages -->
+
+Stochastic mapping inferred `r res$gain_tab$net_gains[3]` net gains under binary coding and `r res$gain_tab$net_gains[4]` under three-state coding in the 44-species analysis.
+
+```{r tab-gains, results = "asis"}
+apa_table(res$gain_tab,
+          caption = "Mean number of crest gains and losses across 500 stochastic maps.",
+          note = "All gains count every change to a crested state; net gains count only branches that begin uncrested and end crested. Net 95 is the 95 percent range of net gains.")
+```
+
+```{r fig-gains, fig.cap = "Branches with crest gains in the 44-species tree. Red branches carry a net gain in at least 25 percent of 500 stochastic maps; percentages give the proportion of maps. Crested species are shown in orange.", out.width = "100%"}
+knitr::include_graphics("fig_gain_branches_run2.pdf")
+```
+
+## Ancestral states
+
+<!-- root, true ducks, mergansers, Aix, Aix + Cairina; three-state details -->
+
+```{r tab-nodes, results = "asis"}
+apa_table(as.data.frame(res$nodes_bin),
+          caption = "Probability of a crest at key ancestral nodes under binary coding.",
+          note = "NA indicates that the node's species were not included in run 1.")
+```
+
+```{r fig-asr, fig.cap = "Ancestral state reconstruction of head crests under (A) binary and (B) three-state coding. Pie charts show the marginal probability of each state at each node.", out.width = "100%"}
+knitr::include_graphics("fig2_asr_run2.pdf")
+```
+
+## Effect of taxon sampling
+
+<!-- run 1 vs run 2: +1 gain (Lophonetta), Aix + Cairina 57% -> 76%, merganser gain deeper, RF = 0 -->
+
+```{r fig-netgains, fig.cap = "Number of net crest gains across 500 stochastic maps for each run and trait coding.", out.width = "80%"}
+knitr::include_graphics("fig4_net_gains.pdf")
+```
+
+
+# Discussion
+
+<!-- P1: main finding, 6 independent gains -->
+
+<!-- P2: robust to coding; three-state details -->
+
+<!-- P3: taxon sampling -->
+
+<!-- P4: link to genetics (HOXC8, EphB2, TAS2R40) -->
+
+## Limitations
+
+<!-- trait coding, few crested species, mitochondrial tree, missing data, moderate support for deep gains, branch lengths not in time [@omland1997] -->
+
+## Conclusions
+
+<!-- 2-3 sentences -->
+
+
+\newpage
+
+# References
+
+::: {#refs custom-style="Bibliography"}
+:::
