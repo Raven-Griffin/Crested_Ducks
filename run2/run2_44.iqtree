@@ -1,0 +1,385 @@
+IQ-TREE 3.1.4 built Sep 29 2026
+
+Input file name: aln_44_trimmed.fasta
+Type of analysis: ModelFinder + tree reconstruction + ultrafast bootstrap (1000 replicates)
+Random seed number: 655969
+
+REFERENCES
+----------
+
+To cite IQ-TREE 3 please use:
+
+Thomas K.F. Wong, Nhan Ly-Trong, Huaiyan Ren, Piyumal Demotte, Hector Banos,
+Andrew J. Roger, Edward Susko, Chris Bielow, Nicola De Maio, Nick Goldman,
+Matthew W. Hahn, Mario dos Reis, Le Sy Vinh, Gavin Huttley, Robert Lanfear, Bui Quang Minh (2026)
+IQ-TREE 3: Phylogenomic Inference Software using Complex Evolutionary Models.
+Molecular Biology and Evolution, msag117.
+https://doi.org/10.1093/molbev/msag117
+
+Since you used ModelFinder please also cite: 
+
+Subha Kalyaanamoorthy, Bui Quang Minh, Thomas KF Wong, Arndt von Haeseler,
+and Lars S Jermiin (2017) ModelFinder: Fast model selection for
+accurate phylogenetic estimates. Nature Methods, 14:587–589.
+https://doi.org/10.1038/nmeth.4285
+
+Since you used ultrafast bootstrap (UFBoot) please also cite: 
+
+Diep Thi Hoang, Olga Chernomor, Arndt von Haeseler, Bui Quang Minh,
+and Le Sy Vinh (2018) UFBoot2: Improving the ultrafast bootstrap
+approximation. Mol. Biol. Evol., 35:518–522.
+https://doi.org/10.1093/molbev/msx281
+
+SEQUENCE ALIGNMENT
+------------------
+
+NOTE: Alignment sequence type is auto-detected. If in doubt, specify it via -st option.
+Input data: 44 sequences with 16033 nucleotide sites
+Number of constant sites: 9833 (= 61.3298% of all sites)
+Number of invariant (constant or ambiguous constant) sites: 9833 (= 61.3298% of all sites)
+Number of parsimony informative sites: 4788
+Number of distinct site patterns: 5070
+
+ModelFinder
+-----------
+
+Best-fit model according to BIC: GTR+F+I+R3
+
+List of models sorted by BIC scores: 
+
+Model                  LogL         AIC      w-AIC        AICc     w-AICc         BIC      w-BIC
+GTR+F+I+R3      -120786.337  241768.675 +        1  241769.893 +        1  242521.551 +        1
+TIM2+F+I+R3     -120807.393  241806.786 -  5.3e-09  241807.955 - 5.43e-09  242544.297 - 1.15e-05
+TIM+F+I+R3      -120809.348  241810.696 -  7.5e-10  241811.864 - 7.69e-10  242548.206 - 1.63e-06
+TIM3+F+I+R3     -120841.118  241874.237 -  1.2e-23  241875.406 - 1.23e-23  242611.748 - 2.59e-20
+TN+F+I+R3       -120848.738  241887.476 - 1.59e-26  241888.621 - 1.65e-26  242617.305 - 1.61e-21
+TVM+F+I+R3      -121158.213  242510.426 - 8.53e-162  242511.619 - 8.63e-162  243255.619 - 3.97e-160
+K3Pu+F+I+R3     -121178.884  242547.768 - 6.64e-170  242548.912 - 6.89e-170  243277.596 - 6.71e-165
+TPM2u+F+I+R3    -121187.851  242565.701 - 8.47e-174  242566.846 - 8.79e-174  243295.530 - 8.56e-169
+TPM3u+F+I+R3    -121212.230  242614.459 - 2.19e-184  242615.604 - 2.27e-184  243344.288 - 2.21e-179
+HKY+F+I+R3      -121226.479  242640.958 - 3.86e-190  242642.079 - 4.05e-190  243363.104 - 1.82e-183
+GTR+I+R3        -122163.548  244517.095 -        0  244518.240 -        0  245246.923 -        0
+SYM+I+R3        -122163.622  244517.243 -        0  244518.388 -        0  245247.072 -        0
+SYM+I+R3        -122163.622  244517.243 -        0  244518.388 -        0  245247.072 -        0
+TVM+I+R3        -122230.842  244649.683 -        0  244650.804 -        0  245371.829 -        0
+TVMe+I+R3       -122230.930  244649.859 -        0  244650.980 -        0  245372.005 -        0
+TVMe+I+R3       -122230.930  244649.859 -        0  244650.980 -        0  245372.005 -        0
+TIM2+I+R3       -122268.450  244722.899 -        0  244723.996 -        0  245437.363 -        0
+TIM2e+I+R3      -122268.472  244722.944 -        0  244724.041 -        0  245437.408 -        0
+TIM2e+I+R3      -122268.472  244722.944 -        0  244724.041 -        0  245437.408 -        0
+TPM2u+I+R3      -122350.058  244884.116 -        0  244885.190 -        0  245590.897 -        0
+TPM2+I+R3       -122350.124  244884.249 -        0  244885.322 -        0  245591.030 -        0
+TPM2+I+R3       -122350.124  244884.249 -        0  244885.322 -        0  245591.030 -        0
+TIM+I+R3        -122368.273  244922.545 -        0  244923.642 -        0  245637.009 -        0
+TIMe+I+R3       -122368.354  244922.709 -        0  244923.806 -        0  245637.172 -        0
+TIMe+I+R3       -122368.354  244922.709 -        0  244923.806 -        0  245637.172 -        0
+K3Pu+I+R3       -122425.093  245034.186 -        0  245035.259 -        0  245740.967 -        0
+K3P+I+R3        -122425.139  245034.277 -        0  245035.351 -        0  245741.058 -        0
+K3P+I+R3        -122425.139  245034.277 -        0  245035.351 -        0  245741.058 -        0
+TIM3+I+R3       -122482.475  245150.949 -        0  245152.046 -        0  245865.413 -        0
+TIM3e+I+R3      -122482.479  245150.958 -        0  245152.055 -        0  245865.422 -        0
+TIM3e+I+R3      -122482.479  245150.958 -        0  245152.055 -        0  245865.422 -        0
+TPM3u+I+R3      -122532.193  245248.387 -        0  245249.461 -        0  245955.168 -        0
+TPM3+I+R3       -122532.242  245248.484 -        0  245249.557 -        0  245955.265 -        0
+TPM3+I+R3       -122532.242  245248.484 -        0  245249.557 -        0  245955.265 -        0
+TN+I+R3         -122543.615  245271.229 -        0  245272.303 -        0  245978.010 -        0
+TNe+I+R3        -122543.685  245271.371 -        0  245272.444 -        0  245978.152 -        0
+TNe+I+R3        -122543.685  245271.371 -        0  245272.444 -        0  245978.152 -        0
+HKY+I+R3        -122604.083  245390.166 -        0  245391.216 -        0  246089.265 -        0
+K2P+I+R3        -122604.098  245390.196 -        0  245391.246 -        0  246089.295 -        0
+K2P+I+R3        -122604.098  245390.196 -        0  245391.246 -        0  246089.295 -        0
+F81+I+R3        -137031.925  274243.850 -        0  274244.877 -        0  274935.266 -        0
+JC+I+R3         -137031.993  274243.986 -        0  274245.013 -        0  274935.402 -        0
+JC+I+R3         -137031.993  274243.986 -        0  274245.013 -        0  274935.402 -        0
+JC+R4           -137032.766  274247.531 -        0  274248.581 -        0  274946.630 -        0
+JC+R3           -137045.926  274269.852 -        0  274270.857 -        0  274953.586 -        0
+JC+I+R4         -137031.766  274247.532 -        0  274248.606 -        0  274954.313 -        0
+JC+I+G4         -137058.820  274291.640 -        0  274292.601 -        0  274960.009 -        0
+JC+R5           -137032.631  274251.263 -        0  274252.360 -        0  274965.727 -        0
+JC+I+R2         -137122.286  274420.572 -        0  274421.554 -        0  275096.623 -        0
+JC+G4           -137285.570  274743.139 -        0  274744.078 -        0  275403.826 -        0
+JC+R2           -137520.905  275215.811 -        0  275216.771 -        0  275884.180 -        0
+F81+F+I+R3      -137893.984  275973.968 -        0  275975.065 -        0  276688.431 -        0
+JC+I            -138779.204  277730.409 -        0  277731.347 -        0  278391.096 -        0
+JC              -150843.889  301857.777 -        0  301858.694 -        0  302510.781 -        0
+
+AIC, w-AIC   : Akaike information criterion scores and weights.
+AICc, w-AICc : Corrected AIC scores and weights.
+BIC, w-BIC   : Bayesian information criterion scores and weights.
+
+Plus signs denote the 95% confidence sets.
+Minus signs denote significant exclusion.
+
+SUBSTITUTION PROCESS
+--------------------
+
+Model of substitution: GTR+F+I+R3
+
+Rate parameter R:
+
+  A-C: 1.5219
+  A-G: 33.8472
+  A-T: 1.0479
+  C-G: 0.6592
+  C-T: 16.6898
+  G-T: 1.0000
+
+State frequencies: (empirical counts from alignment)
+
+  pi(A) = 0.2928
+  pi(C) = 0.3265
+  pi(G) = 0.1581
+  pi(T) = 0.2226
+
+Rate matrix Q:
+
+  A   -0.9926   0.08111    0.8734   0.03808
+  C   0.07276   -0.6963   0.01701    0.6065
+  G     1.618   0.03513     -1.69   0.03634
+  T    0.0501    0.8895   0.02581   -0.9654
+
+Model of rate heterogeneity: Invar+FreeRate with 3 categories
+Proportion of invariable sites: 0.5107
+Site proportion and rates:  (0.2123,0.338) (0.1915,2.3) (0.08557,5.701)
+
+ Category  Relative_rate  Proportion
+  0         0              0.5107
+  1         0.338          0.2123
+  2         2.3            0.1915
+  3         5.701          0.08557
+
+MAXIMUM LIKELIHOOD TREE
+-----------------------
+
+Log-likelihood of the tree: -120786.3137 (s.e. 1085.8867)
+Unconstrained log-likelihood (without tree): -82015.6189
+Number of free parameters (#branches + #model parameters): 98
+Akaike information criterion (AIC) score: 241768.6274
+Corrected Akaike information criterion (AICc) score: 241769.8452
+Bayesian information criterion (BIC) score: 242521.5030
+
+Total tree length (sum of branch lengths): 2.4176
+Sum of internal branch lengths: 0.6601 (27.3048% of tree length)
+
+NOTE: Tree is UNROOTED although outgroup taxon 'Dendrocygna_javanica' is drawn at root
+Numbers in parentheses are  ultrafast bootstrap support (%)
+
+                               +--Aythya_americana
+                            +--| (100)
+                            |  +--Aythya_ferina
+                         +--| (100)
+                         |  |  +--Aythya_fuligula
+                         |  +--| (100)
+                         |     +--Aythya_marila
+                      +--| (100)
+                      |  |  +--Aythya_baeri
+                      |  +--| (100)
+                      |     +--Aythya_nyroca
+                   +--| (100)
+                   |  +--------Netta_rufina
+               +---| (100)
+               |   +-------Asarcornis_scutulata
+            +--| (100)
+            |  |             +--Anas_platyrhynchos
+            |  |         +---| (100)
+            |  |         |   +--Anas_poecilorhyncha
+            |  |      +--| (100)
+            |  |      |  |  +---Anas_crecca
+            |  |      |  +--| (85)
+            |  |      |     +---Anas_acuta
+            |  |   +--| (100)
+            |  |   |  |     +--Anas_falcata
+            |  |   |  |  +--| (100)
+            |  |   |  |  |  +--Mareca_americana
+            |  |   |  +--| (100)
+            |  |   |     |  +--Mareca_strepera
+            |  |   |     +--| (100)
+            |  |   |        +--Anas_penelope
+            |  +---| (100)
+            |      |  +-----Anas_formosa
+            |      +--| (60)
+            |         |  +-----Anas_clypeata
+            |         +--| (61)
+            |            +--------Lophonetta_specularioides
+         +--| (91)
+         |  |                    +------Mergus_squamatus
+         |  |                 +--| (100)
+         |  |                 |  |     +---Mergus_merganser
+         |  |                 |  |  +--| (68)
+         |  |                 |  |  |  +----Mergus_octosetaceus
+         |  |                 |  +--| (98)
+         |  |                 |     +-----Mergus_australis
+         |  |              +--| (100)
+         |  |              |  +------Mergus_serrator
+         |  |           +--| (92)
+         |  |           |  +------Lophodytes_cucullatus
+         |  |        +--| (100)
+         |  |        |  +--------Mergellus_albellus
+         |  |     +--| (100)
+         |  |     |  +----------Melanitta_americana
+         |  |  +--| (94)
+         |  |  |  +----------Histrionicus_histrionicus
+         |  +--| (100)
+         |     |  +--------Clangula_hyemalis
+         |     +--| (58)
+         |        +---------Somateria_spectabilis
++--------| (100)
+|        |      +---------Cairina_moschata
+|        |  +---| (100)
+|        |  |   |  +------Aix_galericulata
+|        |  |   +--| (100)
+|        |  |      +-------Aix_sponsa
+|        +--| (98)
+|           +----------Tadorna_ferruginea
+|
+|                +--Anser_albifrons
+|          +-----| (100)
+|          |     |  +--Anser_anser
+|          |     +--| (100)
+|          |        |  +--Anser_cygnoides
+|          |        +--| (99)
+|          |           +--Anser_indicus
+|      +---| (100)
+|      |   +-------Branta_canadensis
++------| (100)
+|      |         +--Cygnus_columbianus
+|      |   +-----| (100)
+|      |   |     +--Cygnus_cygnus
+|      +---| (100)
+|          |  +-----Cygnus_atratus
+|          +--| (100)
+|             +-----Cygnus_olor
+|
++-----------------------------------------------------------Dendrocygna_javanica
+
+Tree in newick format:
+
+(((((((((Aythya_americana:0.0127161503,Aythya_ferina:0.0122636616)100:0.0066515845,(Aythya_fuligula:0.0079150037,Aythya_marila:0.0012087106)100:0.0133656861)100:0.0046454388,(Aythya_baeri:0.0003213727,Aythya_nyroca:0.0002783514)100:0.0179453241)100:0.0051975256,Netta_rufina:0.0587203641)100:0.0200626414,Asarcornis_scutulata:0.0559075197)100:0.0272674167,((((Anas_platyrhynchos:0.0003272638,Anas_poecilorhyncha:0.0010590261)100:0.0300153534,(Anas_crecca:0.0316876216,Anas_acuta:0.0308659349)85:0.0032738522)100:0.0086826418,((Anas_falcata:0.0072510510,Mareca_americana:0.0002984263)100:0.0141058729,(Mareca_strepera:0.0111708613,Anas_penelope:0.0067492714)100:0.0103876915)100:0.0229341397)100:0.0140853676,(Anas_formosa:0.0422404088,(Anas_clypeata:0.0447955595,Lophonetta_specularioides:0.0584851726)61:0.0075288287)60:0.0048680990)100:0.0296189205)100:0.0073000194,(((((((Mergus_squamatus:0.0496239063,((Mergus_merganser:0.0288382387,Mergus_octosetaceus:0.0343538572)68:0.0021229163,Mergus_australis:0.0392123220)98:0.0038931524)100:0.0116984366,Mergus_serrator:0.0467778681)100:0.0145799045,Lophodytes_cucullatus:0.0468264494)92:0.0086742877,Mergellus_albellus:0.0616053212)100:0.0153277587,Melanitta_americana:0.0740866913)100:0.0104270351,Histrionicus_histrionicus:0.0738681988)94:0.0052394010,(Clangula_hyemalis:0.0579189139,Somateria_spectabilis:0.0647676195)58:0.0057218007)100:0.0060007018)91:0.0029759596,((Cairina_moschata:0.0679907163,(Aix_galericulata:0.0452384683,Aix_sponsa:0.0523278894)100:0.0191475600)100:0.0262249284,Tadorna_ferruginea:0.0728500766)98:0.0064404415)100:0.0620342828,(((Anser_albifrons:0.0107573207,(Anser_anser:0.0012324214,(Anser_cygnoides:0.0005556851,Anser_indicus:0.0047880916)99:0.0022336477)100:0.0062784003)100:0.0412006525,Branta_canadensis:0.0526937734)100:0.0282152650,((Cygnus_columbianus:0.0082276928,Cygnus_cygnus:0.0098733414)100:0.0420017353,(Cygnus_atratus:0.0424002666,Cygnus_olor:0.0406466767)100:0.0166326031)100:0.0268071070)100:0.0483108826,Dendrocygna_javanica:0.3857702621);
+
+CONSENSUS TREE
+--------------
+
+Consensus tree is constructed from 1000 bootstrap trees
+Log-likelihood of consensus tree: -120786.314180
+Robinson-Foulds distance between ML tree and consensus tree: 0
+
+Branches with support >0.000000% are kept (extended consensus)
+Branch lengths are optimized by maximum likelihood on original alignment
+Numbers in parentheses are bootstrap supports (%)
+
+                               +--Aythya_americana
+                            +--| (100)
+                            |  +--Aythya_ferina
+                         +--| (100)
+                         |  |  +--Aythya_fuligula
+                         |  +--| (100)
+                         |     +--Aythya_marila
+                      +--| (100)
+                      |  |  +--Aythya_baeri
+                      |  +--| (100)
+                      |     +--Aythya_nyroca
+                   +--| (100)
+                   |  +--------Netta_rufina
+               +---| (100)
+               |   +-------Asarcornis_scutulata
+            +--| (100)
+            |  |             +--Anas_platyrhynchos
+            |  |         +---| (100)
+            |  |         |   +--Anas_poecilorhyncha
+            |  |      +--| (100)
+            |  |      |  |  +---Anas_crecca
+            |  |      |  +--| (85)
+            |  |      |     +---Anas_acuta
+            |  |   +--| (100)
+            |  |   |  |     +--Anas_falcata
+            |  |   |  |  +--| (100)
+            |  |   |  |  |  +--Mareca_americana
+            |  |   |  +--| (100)
+            |  |   |     |  +--Mareca_strepera
+            |  |   |     +--| (100)
+            |  |   |        +--Anas_penelope
+            |  +---| (100)
+            |      |  +-----Anas_formosa
+            |      +--| (60)
+            |         |  +-----Anas_clypeata
+            |         +--| (61)
+            |            +--------Lophonetta_specularioides
+         +--| (91)
+         |  |                    +------Mergus_squamatus
+         |  |                 +--| (100)
+         |  |                 |  |     +---Mergus_merganser
+         |  |                 |  |  +--| (68)
+         |  |                 |  |  |  +----Mergus_octosetaceus
+         |  |                 |  +--| (98)
+         |  |                 |     +-----Mergus_australis
+         |  |              +--| (100)
+         |  |              |  +------Mergus_serrator
+         |  |           +--| (92)
+         |  |           |  +------Lophodytes_cucullatus
+         |  |        +--| (100)
+         |  |        |  +--------Mergellus_albellus
+         |  |     +--| (100)
+         |  |     |  +----------Melanitta_americana
+         |  |  +--| (94)
+         |  |  |  +----------Histrionicus_histrionicus
+         |  +--| (100)
+         |     |  +--------Clangula_hyemalis
+         |     +--| (58)
+         |        +---------Somateria_spectabilis
++--------| (100)
+|        |      +---------Cairina_moschata
+|        |  +---| (100)
+|        |  |   |  +------Aix_galericulata
+|        |  |   +--| (100)
+|        |  |      +-------Aix_sponsa
+|        +--| (98)
+|           +----------Tadorna_ferruginea
+|
+|                +--Anser_albifrons
+|          +-----| (100)
+|          |     |  +--Anser_anser
+|          |     +--| (100)
+|          |        |  +--Anser_cygnoides
+|          |        +--| (99)
+|          |           +--Anser_indicus
+|      +---| (100)
+|      |   +-------Branta_canadensis
++------| (100)
+|      |         +--Cygnus_columbianus
+|      |   +-----| (100)
+|      |   |     +--Cygnus_cygnus
+|      +---| (100)
+|          |  +-----Cygnus_atratus
+|          +--| (100)
+|             +-----Cygnus_olor
+|
++-----------------------------------------------------------Dendrocygna_javanica
+
+
+Consensus tree in newick format: 
+
+(((((((((Aythya_americana:0.0127170235,Aythya_ferina:0.0122643085)100:0.0066527719,(Aythya_fuligula:0.0079160725,Aythya_marila:0.0012091241)100:0.0133664098)100:0.0046457536,(Aythya_baeri:0.0003217455,Aythya_nyroca:0.0002776052)100:0.0179463869)100:0.0051978256,Netta_rufina:0.0587272483)100:0.0200660654,Asarcornis_scutulata:0.0559141671)100:0.0272707753,((((Anas_platyrhynchos:0.0003273403,Anas_poecilorhyncha:0.0010591517)100:0.0300188753,(Anas_crecca:0.0316914804,Anas_acuta:0.0308684948)85:0.0032750672)100:0.0086836266,((Anas_falcata:0.0072517330,Mareca_americana:0.0002981716)100:0.0141064380,(Mareca_strepera:0.0111724008,Anas_penelope:0.0067501417)100:0.0103893735)100:0.0229359400)100:0.0140861342,(Anas_formosa:0.0422444345,(Anas_clypeata:0.0446955043,Lophonetta_specularioides:0.0584428161)61:0.0076436472)60:0.0048662644)100:0.0296239296)100:0.0072998112,(((((((Mergus_squamatus:0.0496310275,((Mergus_merganser:0.0288414261,Mergus_octosetaceus:0.0343577973)68:0.0021236635,Mergus_australis:0.0392166442)98:0.0038938440)100:0.0116992219,Mergus_serrator:0.0467838296)100:0.0145858258,Lophodytes_cucullatus:0.0468356737)92:0.0085670120,Mergellus_albellus:0.0616295450)100:0.0154244473,Melanitta_americana:0.0740973669)100:0.0104284221,Histrionicus_histrionicus:0.0738766898)94:0.0052404545,(Clangula_hyemalis:0.0579280096,Somateria_spectabilis:0.0647760219)58:0.0057208446)100:0.0060008383)91:0.0029760569,((Cairina_moschata:0.0679986092,(Aix_galericulata:0.0452535266,Aix_sponsa:0.0523311824)100:0.0191378750)100:0.0262273649,Tadorna_ferruginea:0.0728581575)98:0.0064406731)100:0.0620410200,(((Anser_albifrons:0.0107574729,(Anser_anser:0.0012320345,(Anser_cygnoides:0.0005553450,Anser_indicus:0.0047883908)99:0.0022329976)100:0.0062797351)100:0.0412043524,Branta_canadensis:0.0526958786)100:0.0282170489,((Cygnus_columbianus:0.0082289424,Cygnus_cygnus:0.0098734309)100:0.0420045130,(Cygnus_atratus:0.0424022346,Cygnus_olor:0.0406501369)100:0.0166334614)100:0.0268068680)100:0.0483161100,Dendrocygna_javanica:0.3858150668);
+
+ALISIM COMMAND
+--------------
+To simulate an alignment of the same length as the original alignment, using the tree and model parameters estimated from this analysis, you can use the following command:
+
+--alisim simulated_MSA -t run2_44.treefile -m "GTR{1.52193,33.8472,1.04794,0.659186,16.6898}+F{0.29285,0.326466,0.158074,0.22261}+I{0.510673}+R3{0.212268,0.337976,0.191493,2.30026,0.0855662,5.70056}" --length 16033
+
+To mimic the alignment used to produce this analysis, i.e. simulate an alignment of the same length as the original alignment, using the tree and model parameters estimated from this analysis *and* copying the same gap positions as the original alignment, you can use the following command:
+
+iqtree -s aln_44_trimmed.fasta --alisim mimicked_MSA
+
+To simulate any number of alignments in either of the two commandlines above, use the --num-alignments options, for example mimic 100 alignments you would use the command line:
+
+iqtree -s aln_44_trimmed.fasta --alisim mimicked_MSA --num-alignments 100
+
+For more information on using AliSim, please visit: www.iqtree.org/doc/AliSim
+
+TIME STAMP
+----------
+
+Date and time: Mon Dec  7 10:45:20 2026
+Total CPU time used: 144.810813 seconds (0h:2m:24s)
+Total wall-clock time used: 81.16782594 seconds (0h:1m:21s)
+

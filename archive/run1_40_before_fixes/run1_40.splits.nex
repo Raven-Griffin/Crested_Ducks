@@ -1,0 +1,151 @@
+#nexus
+
+BEGIN Taxa;
+DIMENSIONS ntax=40;
+TAXLABELS
+[1] 'Aythya_americana'
+[2] 'Anser_albifrons'
+[3] 'Branta_canadensis'
+[4] 'Cygnus_columbianus'
+[5] 'Cairina_moschata'
+[6] 'Anas_platyrhynchos'
+[7] 'Anser_anser'
+[8] 'Cygnus_atratus'
+[9] 'Dendrocygna_javanica'
+[10] 'Anas_formosa'
+[11] 'Mergus_squamatus'
+[12] 'Anas_poecilorhyncha'
+[13] 'Anas_crecca'
+[14] 'Anas_falcata'
+[15] 'Anser_cygnoides'
+[16] 'Aix_galericulata'
+[17] 'Aythya_fuligula'
+[18] 'Aythya_ferina'
+[19] 'Anas_acuta'
+[20] 'Tadorna_ferruginea'
+[21] 'Tadorna_tadorna'
+[22] 'Netta_rufina'
+[23] 'Anser_indicus'
+[24] 'Cygnus_cygnus'
+[25] 'Cygnus_olor'
+[26] 'Anas_clypeata'
+[27] 'Mergus_merganser'
+[28] 'Mareca_strepera'
+[29] 'Anas_penelope'
+[30] 'Asarcornis_scutulata'
+[31] 'Aythya_baeri'
+[32] 'Aythya_marila'
+[33] 'Aythya_nyroca'
+[34] 'Clangula_hyemalis'
+[35] 'Histrionicus_histrionicus'
+[36] 'Mareca_americana'
+[37] 'Melanitta_americana'
+[38] 'Somateria_spectabilis'
+[39] 'Mergus_octosetaceus'
+[40] 'Mergus_australis'
+;
+END; [Taxa]
+
+BEGIN Splits;
+DIMENSIONS ntax=40 nsplits=96;
+FORMAT labels=no weights=yes confidences=no intervals=no;
+MATRIX
+	100	 1,
+	100	 18,
+	100	 1 18,
+	100	 17,
+	100	 32,
+	100	 17 32,
+	100	 1 17 18 32,
+	100	 31,
+	100	 33,
+	100	 31 33,
+	100	 1 17 18 31 32 33,
+	100	 22,
+	100	 1 17 18 22 31 32 33,
+	100	 30,
+	100	 1 17 18 22 30 31 32 33,
+	100	 6,
+	100	 21,
+	89	 6 21,
+	100	 12,
+	100	 6 12 21,
+	100	 13,
+	100	 19,
+	86	 13 19,
+	100	 6 12 13 19 21,
+	100	 14,
+	100	 36,
+	100	 14 36,
+	100	 28,
+	100	 29,
+	100	 28 29,
+	100	 14 28 29 36,
+	100	 6 12 13 14 19 21 28 29 36,
+	100	 10,
+	100	 26,
+	99	 10 26,
+	100	 6 10 12 13 14 19 21 26 28 29 36,
+	100	 1 6 10 12 13 14 17 18 19 21 22 26 28 29 30 31 32 33 36,
+	100	 11,
+	100	 27,
+	100	 40,
+	37	 27 40,
+	100	 39,
+	100	 27 39 40,
+	100	 11 27 39 40,
+	100	 37,
+	100	 11 27 37 39 40,
+	100	 35,
+	96	 11 27 35 37 39 40,
+	100	 34,
+	100	 38,
+	81	 34 38,
+	100	 11 27 34 35 37 38 39 40,
+	68	 2 3 4 5 7 8 9 15 16 20 23 24 25,
+	100	 5,
+	100	 16,
+	100	 5 16,
+	100	 20,
+	96	 5 16 20,
+	100	 2 3 4 7 8 9 15 23 24 25,
+	100	 2,
+	100	 7,
+	100	 15,
+	100	 23,
+	96	 15 23,
+	100	 7 15 23,
+	100	 2 7 15 23,
+	100	 3,
+	100	 2 3 7 15 23,
+	100	 4,
+	100	 24,
+	100	 4 24,
+	100	 8,
+	100	 25,
+	100	 8 25,
+	100	 4 8 24 25,
+	100	 2 3 4 7 8 15 23 24 25,
+	100	 9,
+	54	 27 39,
+	4	 7 15,
+	19	 11 27 35 37 38 39 40,
+	4	 11 27 34 37 38 39 40,
+	30	 5 11 16 20 27 34 35 37 38 39 40,
+	9	 39 40,
+	1	 6 12,
+	13	 6 12 13 21,
+	10	 12 21,
+	4	 2 3 4 7 8 9 15 20 23 24 25,
+	1	 6 12 13 14 19 21 26 28 29 36,
+	2	 2 3 4 7 8 9 11 15 23 24 25 27 34 35 37 38 39 40,
+	1	 6 12 19 21,
+	0	 6 10 12 13 14 19 21 28 29 36,
+	0	 34 35 38,
+	0	 2 3 4 5 7 8 9 15 16 23 24 25,
+	0	 22 31 33,
+	0	 2 3 4 7 8 9 11 15 23 24 25 27 35 37 39 40,
+	0	 35 38,
+;
+END; [Splits]
+

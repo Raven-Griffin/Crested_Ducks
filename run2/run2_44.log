@@ -1,0 +1,227 @@
+IQ-TREE version 3.1.4 for MacOS ARM 64-bit built Sep 29 2026
+Developed by Bui Quang Minh, Thomas Wong, Nhan Ly-Trong, Huaiyan Ren
+Contributed by Lam-Tung Nguyen, Dominik Schrempf, Chris Bielow,
+Olga Chernomor, Michael Woodhams, Diep Thi Hoang, Heiko Schmidt
+
+Host:    Ravens-MacBook-Pro-2.local (SSE4.2, 24 GB RAM)
+Command: iqtree3 -s aln_44_trimmed.fasta -m MFP -B 1000 -o Dendrocygna_javanica -T AUTO --prefix run2_44
+Seed:    655969 (Using SPRNG - Scalable Parallel Random Number Generator)
+Time:    Mon Dec  7 10:43:59 2026
+Kernel:  SSE2 - auto-detect threads (14 CPU cores detected)
+
+Reading alignment file aln_44_trimmed.fasta ... Fasta format detected
+Reading fasta file: done in 0.00792885 secs using 91.54% CPU
+Alignment most likely contains DNA/RNA sequences
+Constructing alignment: done in 0.01332 secs using 58.34% CPU
+Alignment has 44 sequences with 16033 columns, 5070 distinct patterns
+4788 parsimony-informative, 1412 singleton sites, 9833 constant sites
+                           Gap/Ambiguity  Composition  p-value
+Analyzing sequences: done in 0.000109911 secs using 338.5% CPU
+   1  Aythya_americana             0.00%    passed     99.73%
+   2  Anser_albifrons              0.00%    passed      6.25%
+   3  Branta_canadensis            0.02%    passed      6.66%
+   4  Cygnus_columbianus           0.01%    failed      1.34%
+   5  Cairina_moschata             0.02%    passed     32.62%
+   6  Anas_platyrhynchos           0.00%    passed     94.68%
+   7  Anser_anser                  0.01%    passed      5.07%
+   8  Cygnus_atratus               0.01%    passed     89.56%
+   9  Dendrocygna_javanica         0.20%    failed      0.00%
+  10  Anas_formosa                 0.02%    passed     79.54%
+  11  Mergus_squamatus             0.16%    passed     86.71%
+  12  Anas_poecilorhyncha          0.00%    passed     91.75%
+  13  Anas_crecca                  0.00%    passed     78.44%
+  14  Anas_falcata                 0.01%    passed     57.09%
+  15  Anser_cygnoides              0.01%    passed      5.16%
+  16  Aix_galericulata             0.01%    passed     99.40%
+  17  Aythya_fuligula              0.00%    passed     86.44%
+  18  Aythya_ferina                0.00%    passed     97.27%
+  19  Anas_acuta                   0.00%    passed     17.24%
+  20  Tadorna_ferruginea           0.20%    passed     49.65%
+  21  Netta_rufina                 0.01%    passed     53.87%
+  22  Anser_indicus                0.07%    passed      6.08%
+  23  Cygnus_cygnus                0.02%    failed      2.59%
+  24  Cygnus_olor                  0.02%    passed     39.65%
+  25  Anas_clypeata                0.00%    passed     93.78%
+  26  Mergus_merganser             0.00%    passed      9.22%
+  27  Mareca_strepera              0.00%    passed     37.62%
+  28  Anas_penelope                0.00%    passed     48.51%
+  29  Asarcornis_scutulata         0.02%    passed     13.22%
+  30  Aythya_baeri                 0.00%    passed     54.55%
+  31  Aythya_marila                0.00%    passed     86.12%
+  32  Aythya_nyroca                0.00%    passed     57.74%
+  33  Clangula_hyemalis            0.00%    passed     55.24%
+  34  Histrionicus_histrionicus    0.04%    passed     26.46%
+  35  Mareca_americana             0.00%    passed     44.66%
+  36  Melanitta_americana          0.44%    passed     18.97%
+  37  Somateria_spectabilis        0.01%    passed      8.47%
+  38  Mergus_octosetaceus          1.15%    passed     98.56%
+  39  Mergus_australis             2.88%    failed      0.09%
+  40  Lophodytes_cucullatus        0.01%    passed     41.31%
+  41  Mergus_serrator              0.00%    passed      7.57%
+  42  Aix_sponsa                  86.99%    failed      0.20%
+  43  Mergellus_albellus          87.05%    failed      0.16%
+  44  Lophonetta_specularioides   93.20%    failed      0.16%
+WARNING: 3 sequences contain more than 50% gaps/ambiguity
+****  TOTAL                        6.20%  7 sequences failed composition chi2 test (p-value<5%; df=3)
+Checking for duplicate sequences: done in 0.00039196 secs using 95.67% CPU
+
+
+Create initial parsimony tree by phylogenetic likelihood library (PLL)... 0.007 seconds
+Measuring multi-threading efficiency up to 14 CPU cores
+Increase to 10 rounds for branch lengths
+82 trees examined
+Threads: 1 / Time: 14.060 sec / Speedup: 1.000 / Efficiency: 100% / LogL: -185637
+Threads: 2 / Time: 10.387 sec / Speedup: 1.354 / Efficiency: 68% / LogL: -185637
+Threads: 3 / Time: 8.364 sec / Speedup: 1.681 / Efficiency: 56% / LogL: -185637
+Threads: 4 / Time: 7.415 sec / Speedup: 1.896 / Efficiency: 47% / LogL: -185637
+Determining AUTO threadcount: done in 40.2276 secs using 159.3% CPU
+BEST NUMBER OF THREADS: 3
+
+Perform fast likelihood tree search using GTR+I+G model...
+Estimate model parameters (epsilon = 5.000)
+Perform nearest neighbor interchange...
+Estimate model parameters (epsilon = 1.000)
+1. Initial log-likelihood: -120920.017
+2. Current log-likelihood: -120915.238
+3. Current log-likelihood: -120912.626
+4. Current log-likelihood: -120910.107
+5. Current log-likelihood: -120907.593
+6. Current log-likelihood: -120905.072
+7. Current log-likelihood: -120902.510
+8. Current log-likelihood: -120899.912
+9. Current log-likelihood: -120897.254
+10. Current log-likelihood: -120894.556
+11. Current log-likelihood: -120891.804
+12. Current log-likelihood: -120888.980
+13. Current log-likelihood: -120886.117
+14. Current log-likelihood: -120883.207
+15. Current log-likelihood: -120880.223
+16. Current log-likelihood: -120877.162
+17. Current log-likelihood: -120874.064
+18. Current log-likelihood: -120870.911
+19. Current log-likelihood: -120867.752
+20. Current log-likelihood: -120864.566
+21. Current log-likelihood: -120861.441
+22. Current log-likelihood: -120858.298
+23. Current log-likelihood: -120855.182
+24. Current log-likelihood: -120852.100
+25. Current log-likelihood: -120849.098
+26. Current log-likelihood: -120846.190
+27. Current log-likelihood: -120843.420
+28. Current log-likelihood: -120840.793
+29. Current log-likelihood: -120838.345
+30. Current log-likelihood: -120836.076
+31. Current log-likelihood: -120834.036
+32. Current log-likelihood: -120832.247
+33. Current log-likelihood: -120830.658
+34. Current log-likelihood: -120829.299
+35. Current log-likelihood: -120828.146
+Optimal log-likelihood: -120826.850
+Rate parameters:  A-C: 1.46179  A-G: 32.29872  A-T: 0.98889  C-G: 0.63212  C-T: 15.91182  G-T: 1.00000
+Base frequencies:  A: 0.293  C: 0.326  G: 0.158  T: 0.223
+Proportion of invariable sites: 0.508
+Gamma shape alpha: 0.813
+Parameters optimization took 35 rounds (1.659 sec)
+Time for fast ML tree search: 2.406 seconds
+
+NOTE: ModelFinder requires 91 MB RAM!
+ModelFinder will test up to 968 DNA models (sample size: 16033 epsilon: 0.100) ...
+Akaike Information Criterion:           GTR+F+I+R3
+Corrected Akaike Information Criterion: GTR+F+I+R3
+Bayesian Information Criterion:         GTR+F+I+R3
+Best-fit model: GTR+F+I+R3 chosen according to BIC
+
+All model information printed to run2_44.model.gz
+CPU time for ModelFinder: 104.613 seconds (0h:1m:44s)
+Wall-clock time for ModelFinder: 58.571 seconds (0h:0m:58s)
+Generating 1000 samples for ultrafast bootstrap (seed: 655969)...
+
+NOTE: 41 MB RAM (0 GB) is required!
+Estimate model parameters (epsilon = 0.100)
+1. Initial log-likelihood: -120786.338
+Optimal log-likelihood: -120786.324
+Rate parameters:  A-C: 1.51987  A-G: 33.84573  A-T: 1.04819  C-G: 0.66120  C-T: 16.69222  G-T: 1.00000
+Base frequencies:  A: 0.293  C: 0.326  G: 0.158  T: 0.223
+Proportion of invariable sites: 0.511
+Site proportion and rates:  (0.212,0.338) (0.191,2.299) (0.086,5.698)
+Parameters optimization took 1 rounds (0.040 sec)
+Wrote distance file to... 
+Computing ML distances based on estimated model parameters...
+Calculating distance matrix: done in 0.00324988 secs using 288.3% CPU
+Computing ML distances took 0.003504 sec (of wall-clock time) 0.009909 sec (of CPU time)
+Setting up auxiliary I and S matrices: done in 4.48227e-05 secs using 194.1% CPU
+Constructing RapidNJ tree: done in 0.00106597 secs using 57.22% CPU
+Computing RapidNJ tree took 0.001131 sec (of wall-clock time) 0.000712 sec (of CPU time)
+Log-likelihood of RapidNJ tree: -120876.884
+--------------------------------------------------------------------
+|             INITIALIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+Generating 98 parsimony trees... 0.666 second
+Computing log-likelihood of 98 initial trees ... 1.174 seconds
+Current best score: -120786.324
+
+Do NNI search on 20 best initial trees
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 1: -120786.317
+Iteration 10 / LogL: -120791.080 / Time: 0h:1m:2s
+Iteration 20 / LogL: -120787.823 / Time: 0h:1m:4s
+Finish initializing candidate tree set (2)
+Current best tree score: -120786.317 / CPU time: 5.781
+Number of iterations: 20
+--------------------------------------------------------------------
+|               OPTIMIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+Iteration 30 / LogL: -120787.247 / Time: 0h:1m:6s (0h:0m:19s left)
+Iteration 40 / LogL: -120786.917 / Time: 0h:1m:8s (0h:0m:15s left)
+Iteration 50 / LogL: -120790.014 / Time: 0h:1m:10s (0h:0m:12s left)
+Log-likelihood cutoff on original alignment: -120839.761
+Iteration 60 / LogL: -120788.582 / Time: 0h:1m:12s (0h:0m:9s left)
+Iteration 70 / LogL: -120835.066 / Time: 0h:1m:14s (0h:0m:7s left)
+Iteration 80 / LogL: -120787.602 / Time: 0h:1m:16s (0h:0m:4s left)
+Iteration 90 / LogL: -120788.305 / Time: 0h:1m:18s (0h:0m:2s left)
+Iteration 100 / LogL: -120788.772 / Time: 0h:1m:20s (0h:0m:0s left)
+Log-likelihood cutoff on original alignment: -120839.761
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 1.000
+TREE SEARCH COMPLETED AFTER 102 ITERATIONS / Time: 0h:1m:20s
+
+--------------------------------------------------------------------
+|                    FINALIZING TREE SEARCH                        |
+--------------------------------------------------------------------
+Performs final model parameters optimization
+Estimate model parameters (epsilon = 0.010)
+1. Initial log-likelihood: -120786.317
+Optimal log-likelihood: -120786.314
+Rate parameters:  A-C: 1.52193  A-G: 33.84725  A-T: 1.04794  C-G: 0.65919  C-T: 16.68980  G-T: 1.00000
+Base frequencies:  A: 0.293  C: 0.326  G: 0.158  T: 0.223
+Proportion of invariable sites: 0.511
+Site proportion and rates:  (0.212,0.338) (0.191,2.300) (0.086,5.701)
+Parameters optimization took 1 rounds (0.051 sec)
+BEST SCORE FOUND : -120786.314
+Creating bootstrap support values...
+Split supports printed to NEXUS file run2_44.splits.nex
+Total tree length: 2.418
+
+Total number of iterations: 102
+CPU time used for tree search: 39.701 sec (0h:0m:39s)
+Wall-clock time used for tree search: 22.189 sec (0h:0m:22s)
+Total CPU time used: 144.811 sec (0h:2m:24s)
+Total wall-clock time used: 81.075 sec (0h:1m:21s)
+
+Computing bootstrap consensus tree...
+Reading input file run2_44.splits.nex...
+44 taxa and 117 splits.
+Consensus tree written to run2_44.contree
+Reading input trees file run2_44.contree
+Log-likelihood of consensus tree: -120786.314
+
+Analysis results written to: 
+  IQ-TREE report:                run2_44.iqtree
+  Maximum-likelihood tree:       run2_44.treefile
+  Likelihood distances:          run2_44.mldist
+
+Ultrafast bootstrap approximation results written to:
+  Split support values:          run2_44.splits.nex
+  Consensus tree:                run2_44.contree
+  Screen log file:               run2_44.log
+
+Date and Time: Mon Dec  7 10:45:20 2026
