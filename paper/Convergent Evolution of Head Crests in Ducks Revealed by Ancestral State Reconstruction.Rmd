@@ -37,7 +37,7 @@ library("papaja")
 library("ape")
 r_refs("r-references.bib")
 knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
-res <- readRDS("duck_results.rds")
+res <- readRDS("../analysis/duck_results.rds")
 ```
 
 ```{r analysis-preferences}
@@ -92,7 +92,7 @@ We used `r cite_r("r-references.bib")` for all analyses.
 <!-- groups recovered, support, placement of added species, backbone 67 -> 91, RF = 0 -->
 
 ```{r fig-tree, fig.cap = "Maximum-likelihood tree of 44 Anatidae species, rooted on \\emph{Dendrocygna javanica}. Node values are ultrafast bootstrap support (1,000 replicates).", fig.height = 9, fig.width = 7}
-tree <- read.tree("run2_44.treefile")
+tree <- read.tree("../run2/run2_44.treefile")
 tree <- root(tree, "Dendrocygna_javanica", resolve.root = TRUE, edgelabel = TRUE)
 tree <- ladderize(tree, right = FALSE)
 plot(tree, cex = 0.6, label.offset = 0.002, font = 3)
@@ -123,7 +123,7 @@ apa_table(res$gain_tab,
 ```
 
 ```{r fig-gains, fig.cap = "Branches with crest gains in the 44-species tree. Red branches carry a net gain in at least 25 percent of 500 stochastic maps; percentages give the proportion of maps. Crested species are shown in orange.", out.width = "100%"}
-knitr::include_graphics("fig_gain_branches_run2.pdf")
+knitr::include_graphics("../figures/fig_gain_branches_run2.pdf")
 ```
 
 ## Ancestral states
@@ -137,7 +137,7 @@ apa_table(as.data.frame(res$nodes_bin),
 ```
 
 ```{r fig-asr, fig.cap = "Ancestral state reconstruction of head crests under (A) binary and (B) three-state coding. Pie charts show the marginal probability of each state at each node.", out.width = "100%"}
-knitr::include_graphics("fig2_asr_run2.pdf")
+knitr::include_graphics("../figures/fig2_asr_run2.pdf")
 ```
 
 ## Effect of taxon sampling
@@ -145,7 +145,7 @@ knitr::include_graphics("fig2_asr_run2.pdf")
 <!-- run 1 vs run 2: +1 gain (Lophonetta), Aix + Cairina 57% -> 76%, merganser gain deeper, RF = 0 -->
 
 ```{r fig-netgains, fig.cap = "Number of net crest gains across 500 stochastic maps for each run and trait coding.", out.width = "80%"}
-knitr::include_graphics("fig4_net_gains.pdf")
+knitr::include_graphics("../figures/fig4_net_gains.pdf")
 ```
 
 

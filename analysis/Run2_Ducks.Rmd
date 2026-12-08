@@ -174,8 +174,8 @@ lab_multi  <- c("No crest", "Crest in one sex", "Crest in both sexes")
 # 3. Load both runs
 
 ```{r load}
-run1 <- load_run("run1_39.treefile", "crest_traits_39.csv")
-run2 <- load_run("run2_44.treefile", "crest_traits_44.csv")
+run1 <- load_run("../run1/run1_39.treefile", "../data/traits/crest_traits_39.csv")
+run2 <- load_run("../run2/run2_44.treefile", "../data/traits/crest_traits_44.csv")
 
 c(run1 = Ntip(run1$tree), run2 = Ntip(run2$tree))   # 39, 44
 table(run1$traits$crest_binary); table(run2$traits$crest_binary)
@@ -310,32 +310,32 @@ plot(dmap, fsize = c(0.55, 0.8), lwd = 4, outline = TRUE)
 # 8. Save figures as PDF
 
 ```{r save, results="hide"}
-pdf("fig2_asr_run2.pdf", width = 15, height = 10)
+pdf("../figures/fig2_asr_run2.pdf", width = 15, height = 10)
 par(mfrow = c(1, 2))
 plot_asr(run2, r2_bin,   cols_bin,   lab_bin,   "A. Binary (44 species)")
 plot_asr(run2, r2_multi, cols_multi, lab_multi, "B. Three-state (44 species)")
 dev.off()
 
-pdf("figS1_asr_run1.pdf", width = 15, height = 10)
+pdf("../figures/figS1_asr_run1.pdf", width = 15, height = 10)
 par(mfrow = c(1, 2))
 plot_asr(run1, r1_bin,   cols_bin,   lab_bin,   "A. Binary (39 species)")
 plot_asr(run1, r1_multi, cols_multi, lab_multi, "B. Three-state (39 species)")
 dev.off()
 
-pdf("fig_gain_branches_run2.pdf", width = 9, height = 11)
+pdf("../figures/fig_gain_branches_run2.pdf", width = 9, height = 11)
 show_gains(r2_bin, "Run 2 (44 species): branches with crest gains")
 dev.off()
 
-pdf("fig3_tanglegram.pdf", width = 12, height = 10)
+pdf("../figures/fig3_tanglegram.pdf", width = 12, height = 10)
 plot(cophylo(run1$tree, t2_shared, rotate = TRUE), fsize = 0.55)
 dev.off()
 
-pdf("fig4_net_gains.pdf", width = 10, height = 6)
+pdf("../figures/fig4_net_gains.pdf", width = 10, height = 6)
 boxplot(gain_list, col = c("darkorange", "skyblue", "darkorange", "skyblue"),
         ylab = "Net crest gains (500 stochastic maps)", las = 1)
 dev.off()
 
-pdf("fig5_densitymap_run2.pdf", width = 8, height = 10)
+pdf("../figures/fig5_densitymap_run2.pdf", width = 8, height = 10)
 plot(dmap, fsize = c(0.55, 0.8), lwd = 4, outline = TRUE)
 dev.off()
 
