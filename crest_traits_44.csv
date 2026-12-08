@@ -1,0 +1,45 @@
+species,accession,crest_binary,crest_multistate,notes
+Aix galericulata,NC_023969.1,1,2,Mandarin Duck; large male crest; female has small crest - VERIFY female
+Aythya fuligula,NC_024595.1,1,2,Tufted Duck; long male tuft; short female tuft
+Mergus squamatus,NC_016723.1,1,2,Scaly-sided Merganser; long crest both sexes
+Mergus octosetaceus,NC_088569.1,1,2,Brazilian Merganser; crest both sexes (shorter in female)
+Mergus australis,NC_088568.1,1,2,Auckland Islands Merganser (extinct); crest both sexes - VERIFY from specimen descriptions
+Cairina moschata,NC_010965.1,1,2,Muscovy Duck; erectile crown feathers both sexes - VERIFY
+Mergus merganser,NC_040986.1,1,1,Common Merganser; shaggy crest in FEMALE only; male head smooth
+Netta rufina,NC_024922.1,1,1,Red-crested Pochard; bushy raised crown in male only
+Anas falcata,NC_023352.1,1,1,Falcated Duck; long maned nape in male only
+Anas platyrhynchos,NC_009684.1,0,0,Mallard; wild ancestor of domestic crested ducks
+Anas poecilorhyncha,NC_022418.1,0,0,Spot-billed Duck
+Anas crecca,NC_022452.1,0,0,Eurasian Teal
+Anas acuta,NC_024631.1,0,0,Northern Pintail
+Anas formosa,NC_015482.1,0,0,Baikal Teal
+Anas clypeata,NC_028346.1,0,0,Northern Shoveler
+Anas penelope,NC_050973.1,0,0,Eurasian Wigeon
+Mareca strepera,NC_045373.1,0,0,Gadwall
+Mareca americana,NC_088449.1,0,0,American Wigeon
+Aythya americana,NC_000877.1,0,0,Redhead
+Aythya ferina,NC_024602.1,0,0,Common Pochard
+Aythya baeri,NC_057048.1,0,0,Baer's Pochard
+Aythya marila,NC_068663.1,0,0,Greater Scaup
+Aythya nyroca,NC_059801.1,0,0,Ferruginous Duck
+Asarcornis scutulata,NC_052827.1,0,0,White-winged Duck
+Tadorna ferruginea,NC_024640.1,0,0,Ruddy Shelduck
+Clangula hyemalis,NC_088446.1,0,0,Long-tailed Duck
+Histrionicus histrionicus,NC_088448.1,0,0,Harlequin Duck
+Melanitta americana,NC_088450.1,0,0,Black Scoter
+Somateria spectabilis,NC_088453.1,0,0,King Eider
+Anser albifrons,NC_004539.1,0,0,Greater White-fronted Goose
+Anser anser,NC_011196.1,0,0,Greylag Goose
+Anser cygnoides,NC_023832.1,0,0,Swan Goose
+Anser indicus,NC_025654.1,0,0,Bar-headed Goose
+Branta canadensis,NC_007011.1,0,0,Canada Goose
+Cygnus columbianus,NC_007691.1,0,0,Tundra Swan
+Cygnus atratus,NC_012843.1,0,0,Black Swan
+Cygnus cygnus,NC_027095.1,0,0,Whooper Swan
+Cygnus olor,NC_027096.1,0,0,Mute Swan
+Dendrocygna javanica,NC_012844.1,0,0,Lesser Whistling Duck; outgroup
+Aix sponsa,EU585605.1 + EU585668.1 (cytb + ND2),1,2,Wood Duck; crest both sexes (larger in male)
+Lophodytes cucullatus,MW849287.1 (complete genome),1,2,Hooded Merganser; fan crest both sexes
+Mergellus albellus,EU585653.1 + EU585716.1 (cytb + ND2),1,2,Smew; male crest; female has small crest - VERIFY female
+Mergus serrator,MW849285.1 (complete genome),1,2,Red-breasted Merganser; shaggy crest both sexes
+Lophonetta specularioides,AF059162.1 (ND2 only),1,2,Crested Duck; crest both sexes

@@ -1,0 +1,347 @@
+---
+title: "Run2_Ducks"
+output: pdf_document
+date: "2026-12-08"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+```
+
+# 1. Pipeline record (run in Terminal, not when knitting)
+
+```{bash pipeline, eval=FALSE}
+conda activate ducks
+
+## ---- Run 1: 39 species, complete mitochondrial genomes ----
+# NCBI: Anatidae[Organism] AND mitochondrion[Filter] AND refseq[Filter] AND "complete genome"[Title]
+# 42 records -> remove NC_039888, NC_017604 -> 40 -> rotate -> remove Tadorna tadorna -> 39
+awk '/^>/{skip=($0==">Tadorna_tadorna")} !skip' mito_40_rotated.fasta > mito_39.fasta
+mafft --maxiterate 1000 --thread -1 mito_39.fasta > aln_39.fasta
+trimal -in aln_39.fasta -out aln_39_trimmed.fasta -automated1
+iqtree3 -s aln_39_trimmed.fasta -m MFP -B 1000 -o Dendrocygna_javanica -T AUTO --prefix run1_39
+
+## ---- Run 2: 44 species ----
+# + complete genomes: Lophodytes cucullatus MW849287.1, Mergus serrator MW849285.1 (rotated)
+# + genes: Aix sponsa (EU585605.1, EU585668.1), Mergellus albellus (EU585653.1, EU585716.1),
+#          Lophonetta specularioides ND2 (AF059162.1)
+mafft --maxiterate 1000 --thread -1 mito_41.fasta > aln_41.fasta
+mafft --addfragments new_genes.fasta --keeplength --thread -1 aln_41.fasta > aln_44_frag.fasta
+# (python step merges each species' cytb + ND2 rows -> aln_44.fasta)
+trimal -in aln_44.fasta -out aln_44_trimmed.fasta -automated1
+iqtree3 -s aln_44_trimmed.fasta -m MFP -B 1000 -o Dendrocygna_javanica -T AUTO --prefix run2_44
+```
+
+# 2. Setup
+
+```{r packages}
+library(ape)
+library(phytools)
+```
+
+```{r functions}
+# Load and root a tree, match the trait table to its tips
+load_run <- function(treefile, traitfile) {
+  tree <- read.tree(treefile)
+  tree <- root(tree, "Dendrocygna_javanica", resolve.root = TRUE)
+  tree$edge.length[tree$edge.length == 0] <- 1e-6
+  traits <- read.csv(traitfile)
+  traits$species <- gsub(" ", "_", traits$species)
+  traits <- traits[traits$species %in% tree$tip.label, ]
+  missing <- setdiff(tree$tip.label, traits$species)
+  if (length(missing) > 0) stop("No trait data for: ", paste(missing, collapse = ", "))
+  list(tree = tree, traits = traits)
+}
+
+# Fit Mk models and compare by AIC
+compare_models <- function(tree, x, models) {
+  fits <- lapply(models, function(m) fitMk(tree, x, model = m))
+  tab <- data.frame(model  = models,
+                    logLik = sapply(fits, function(f) as.numeric(logLik(f))),
+                    AIC    = sapply(fits, AIC))
+  tab$dAIC <- tab$AIC - min(tab$AIC)
+  tab
+}
+
+# Simplest model within 2 AIC units of the best
+pick_model <- function(tab, models) {
+  ok <- tab$model[tab$dAIC <= 2]
+  models[models %in% ok][1]
+}
+
+# Full analysis for one run + one coding
+analyse <- function(run, column, levels, models, nsim = 500) {
+  x    <- setNames(factor(run$traits[[column]], levels = levels), run$traits$species)
+  aic  <- compare_models(run$tree, x, models)
+  best <- pick_model(aic, models)
+  asr  <- ace(x, run$tree, type = "discrete", model = best)
+  set.seed(1)
+  sm   <- make.simmap(run$tree, x, model = best, nsim = nsim, message = FALSE)
+  cnt  <- summary(sm)$count
+  gains  <- rowSums(cnt[, grepl("^0,", colnames(cnt)), drop = FALSE])
+  losses <- rowSums(cnt[, grepl(",0$", colnames(cnt)), drop = FALSE])
+  list(x = x, aic = aic, best = best, asr = asr, sm = sm, count = cnt,
+       gains = gains, losses = losses)
+}
+
+# Pie-chart ancestral state plot
+plot_asr <- function(run, res, cols, labels, main, type = "phylogram") {
+  plotTree(run$tree, type = type, fsize = 0.55, ftype = "i", offset = 0.6)
+  nodelabels(pie = res$asr$lik.anc, piecol = cols, cex = 0.3)
+  tiplabels(pie = to.matrix(res$x[run$tree$tip.label], levels(res$x)),
+            piecol = cols, cex = 0.22)
+  legend("bottomleft", legend = labels, fill = cols, bty = "n", cex = 0.8)
+  title(main)
+}
+
+# State probabilities at key nodes (NA if a node's species aren't in that run)
+key_nodes <- list(
+  "All Anatidae (root)"        = c("Dendrocygna_javanica", "Anas_platyrhynchos"),
+  "True ducks"                 = c("Anas_platyrhynchos", "Mergus_squamatus"),
+  "Diving ducks"               = c("Aythya_fuligula", "Netta_rufina"),
+  "Sea ducks"                  = c("Mergus_squamatus", "Somateria_spectabilis"),
+  "Mergus"                     = c("Mergus_squamatus", "Mergus_merganser"),
+  "All mergansers + Smew"      = c("Mergus_squamatus", "Mergellus_albellus"),
+  "Aix (Mandarin + Wood Duck)" = c("Aix_galericulata", "Aix_sponsa"),
+  "Aix + Cairina"              = c("Aix_galericulata", "Cairina_moschata")
+)
+
+node_table <- function(run, res) {
+  k <- ncol(res$asr$lik.anc)
+  out <- t(sapply(key_nodes, function(tips) {
+    if (!all(tips %in% run$tree$tip.label)) return(rep(NA, k))
+    node <- getMRCA(run$tree, tips)
+    round(res$asr$lik.anc[node - Ntip(run$tree), ], 3)
+  }))
+  colnames(out) <- paste0("P(", colnames(res$asr$lik.anc), ")")
+  out
+}
+
+# Fraction of the stochastic maps in which each branch has a NET gain:
+# starts with no crest (0) and ends with a crest (1 or 2)
+gain_prob <- function(sm) {
+  n <- nrow(sm[[1]]$edge)
+  p <- numeric(n)
+  for (m in sm) {
+    for (i in seq_len(n)) {
+      s <- names(m$maps[[i]])
+      if (s[1] == "0" && s[length(s)] != "0") p[i] <- p[i] + 1
+    }
+  }
+  p / length(sm)
+}
+
+# Number of net gains in each stochastic map
+net_gains <- function(res) {
+  sapply(res$sm, function(m) {
+    sum(sapply(m$maps, function(b) {
+      s <- names(b)
+      s[1] == "0" && s[length(s)] != "0"
+    }))
+  })
+}
+
+# Plot the tree with likely gain branches highlighted, and list them
+show_gains <- function(res, main, cut = 0.25) {
+  tr  <- as.phylo(res$sm[[1]])
+  p   <- gain_prob(res$sm)
+  idx <- which(p >= cut)
+  plot.phylo(tr, cex = 0.55, label.offset = 0.002,
+             edge.color = ifelse(p >= cut, "red", "grey40"),
+             edge.width = ifelse(p >= cut, 4, 1.5),
+             tip.color  = ifelse(as.character(res$x[tr$tip.label]) == "0",
+                                 "black", "darkorange"))
+  edgelabels(paste0(round(100 * p[idx]), "%"), edge = idx, frame = "none",
+             adj = c(0.5, -0.5), cex = 0.65, col = "red")
+  legend("bottomleft", bty = "n", cex = 0.8,
+         legend = c("Branch with a crest gain", "Crested species"),
+         col = c("red", "darkorange"), lwd = c(4, NA), pch = c(NA, 15))
+  title(main)
+  below <- sapply(idx, function(i) {
+    d <- getDescendants(tr, tr$edge[i, 2])
+    paste(tr$tip.label[d[d <= Ntip(tr)]], collapse = ", ")
+  })
+  out <- data.frame(gain_probability = round(p[idx], 2), species_below = below)
+  out[order(-out$gain_probability), ]
+}
+
+cols_bin   <- c("grey80", "darkorange")
+cols_multi <- c("grey80", "skyblue", "darkorange")
+lab_bin    <- c("No crest", "Crest")
+lab_multi  <- c("No crest", "Crest in one sex", "Crest in both sexes")
+```
+
+# 3. Load both runs
+
+```{r load}
+run1 <- load_run("run1_39.treefile", "crest_traits_39.csv")
+run2 <- load_run("run2_44.treefile", "crest_traits_44.csv")
+
+c(run1 = Ntip(run1$tree), run2 = Ntip(run2$tree))   # 39, 44
+table(run1$traits$crest_binary); table(run2$traits$crest_binary)
+table(run1$traits$crest_multistate); table(run2$traits$crest_multistate)
+```
+
+# 4. Run all four analyses
+
+```{r analyses}
+r1_bin   <- analyse(run1, "crest_binary",     c("0", "1"),      c("ER", "ARD"))
+r1_multi <- analyse(run1, "crest_multistate", c("0", "1", "2"), c("ER", "SYM", "ARD"))
+r2_bin   <- analyse(run2, "crest_binary",     c("0", "1"),      c("ER", "ARD"))
+r2_multi <- analyse(run2, "crest_multistate", c("0", "1", "2"), c("ER", "SYM", "ARD"))
+```
+
+# 5. Where the gains happened
+
+## Run 2 (44 species)
+
+```{r gains-run2, fig.height=11, fig.width=9}
+gains_run2 <- show_gains(r2_bin, "Run 2 (44 species): branches with crest gains")
+knitr::kable(gains_run2, row.names = FALSE)
+```
+
+## Run 1 (39 species)
+
+```{r gains-run1, fig.height=11, fig.width=9}
+gains_run1 <- show_gains(r1_bin, "Run 1 (39 species): branches with crest gains")
+knitr::kable(gains_run1, row.names = FALSE)
+```
+
+# 6. Results tables
+
+## Table 3: Model comparison (AIC)
+
+```{r table-aic}
+aic_all <- rbind(
+  cbind(run = "Run 1 (39)", coding = "Binary",      r1_bin$aic),
+  cbind(run = "Run 1 (39)", coding = "Three-state", r1_multi$aic),
+  cbind(run = "Run 2 (44)", coding = "Binary",      r2_bin$aic),
+  cbind(run = "Run 2 (44)", coding = "Three-state", r2_multi$aic)
+)
+aic_all$logLik <- round(aic_all$logLik, 2)
+aic_all$AIC    <- round(aic_all$AIC, 2)
+aic_all$dAIC   <- round(aic_all$dAIC, 2)
+knitr::kable(aic_all, row.names = FALSE)
+```
+
+## Table 4a: Crest gains and losses (500 stochastic maps)
+
+```{r table-gains}
+summ <- function(name, res) {
+  ng <- net_gains(res)
+  data.frame(analysis    = name,
+             model       = res$best,
+             all_gains   = round(mean(res$gains), 2),
+             net_gains   = round(mean(ng), 2),
+             net_95      = paste0(quantile(ng, 0.025), "-", quantile(ng, 0.975)),
+             mean_losses = round(mean(res$losses), 2))
+}
+gain_tab <- rbind(summ("Run 1 binary",      r1_bin),
+                  summ("Run 1 three-state", r1_multi),
+                  summ("Run 2 binary",      r2_bin),
+                  summ("Run 2 three-state", r2_multi))
+knitr::kable(gain_tab, row.names = FALSE)
+
+# Detailed transition counts (three-state)
+round(colMeans(r1_multi$count), 2)
+round(colMeans(r2_multi$count), 2)
+```
+
+## Table 4b: Ancestral states at key nodes
+
+```{r table-nodes}
+nodes_bin <- cbind(Run1 = node_table(run1, r1_bin)[, "P(1)"],
+                   Run2 = node_table(run2, r2_bin)[, "P(1)"])
+knitr::kable(nodes_bin, caption = "Binary: probability of a crest")
+
+knitr::kable(node_table(run1, r1_multi), caption = "Run 1, three-state")
+knitr::kable(node_table(run2, r2_multi), caption = "Run 2, three-state")
+```
+
+# 7. Figures
+
+## Figure 2: Ancestral states, run 2 (binary vs. three-state)
+
+```{r fig-asr-run2, fig.height=10, fig.width=15}
+par(mfrow = c(1, 2))
+plot_asr(run2, r2_bin,   cols_bin,   lab_bin,   "A. Binary (44 species)")
+plot_asr(run2, r2_multi, cols_multi, lab_multi, "B. Three-state (44 species)")
+par(mfrow = c(1, 1))
+```
+
+## Supplementary: Ancestral states, run 1
+
+```{r fig-asr-run1, fig.height=10, fig.width=15}
+par(mfrow = c(1, 2))
+plot_asr(run1, r1_bin,   cols_bin,   lab_bin,   "A. Binary (39 species)")
+plot_asr(run1, r1_multi, cols_multi, lab_multi, "B. Three-state (39 species)")
+par(mfrow = c(1, 1))
+```
+
+## Figure 3: Run 1 vs. run 2 trees (tanglegram + RF distance)
+
+```{r fig-tangle, fig.height=10, fig.width=12}
+t2_shared <- drop.tip(run2$tree, setdiff(run2$tree$tip.label, run1$tree$tip.label))
+phangorn::RF.dist(run1$tree, t2_shared, normalize = TRUE)   # 0 = identical topology
+
+plot(cophylo(run1$tree, t2_shared, rotate = TRUE), fsize = 0.55)
+title("Run 1 (left) vs. run 2 with shared species (right)")
+```
+
+## Figure 4: Distribution of net crest gains
+
+```{r fig-gains, fig.height=6, fig.width=10}
+gain_list <- list("Run 1\nbinary"      = net_gains(r1_bin),
+                  "Run 1\nthree-state" = net_gains(r1_multi),
+                  "Run 2\nbinary"      = net_gains(r2_bin),
+                  "Run 2\nthree-state" = net_gains(r2_multi))
+boxplot(gain_list, col = c("darkorange", "skyblue", "darkorange", "skyblue"),
+        ylab = "Net crest gains (500 stochastic maps)", las = 1)
+```
+
+## Figure 5: Density map, run 2 binary
+
+```{r fig-density, fig.height=10, fig.width=8}
+dmap <- densityMap(r2_bin$sm, plot = FALSE)
+dmap <- setMap(dmap, c("grey80", "darkorange"))
+plot(dmap, fsize = c(0.55, 0.8), lwd = 4, outline = TRUE)
+```
+
+# 8. Save figures as PDF
+
+```{r save, results="hide"}
+pdf("fig2_asr_run2.pdf", width = 15, height = 10)
+par(mfrow = c(1, 2))
+plot_asr(run2, r2_bin,   cols_bin,   lab_bin,   "A. Binary (44 species)")
+plot_asr(run2, r2_multi, cols_multi, lab_multi, "B. Three-state (44 species)")
+dev.off()
+
+pdf("figS1_asr_run1.pdf", width = 15, height = 10)
+par(mfrow = c(1, 2))
+plot_asr(run1, r1_bin,   cols_bin,   lab_bin,   "A. Binary (39 species)")
+plot_asr(run1, r1_multi, cols_multi, lab_multi, "B. Three-state (39 species)")
+dev.off()
+
+pdf("fig_gain_branches_run2.pdf", width = 9, height = 11)
+show_gains(r2_bin, "Run 2 (44 species): branches with crest gains")
+dev.off()
+
+pdf("fig3_tanglegram.pdf", width = 12, height = 10)
+plot(cophylo(run1$tree, t2_shared, rotate = TRUE), fsize = 0.55)
+dev.off()
+
+pdf("fig4_net_gains.pdf", width = 10, height = 6)
+boxplot(gain_list, col = c("darkorange", "skyblue", "darkorange", "skyblue"),
+        ylab = "Net crest gains (500 stochastic maps)", las = 1)
+dev.off()
+
+pdf("fig5_densitymap_run2.pdf", width = 8, height = 10)
+plot(dmap, fsize = c(0.55, 0.8), lwd = 4, outline = TRUE)
+dev.off()
+```
+
+# Session info
+
+```{r session}
+sessionInfo()
+```
