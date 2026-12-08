@@ -1,0 +1,289 @@
+---
+title: "ducks"
+output: pdf_document
+date: "2026-12-07"
+---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+```
+
+# 1. Data download (NCBI, done in browser)
+
+NCBI Nucleotide search (downloaded Nov. 24, 2026), saved as FASTA:
+
+```
+Anatidae[Organism] AND mitochondrion[Filter] AND refseq[Filter] AND "complete genome"[Title]
+```
+
+# 2. Sequence preparation (Terminal)
+
+```{bash prep, eval=FALSE}
+# Rename download, remove 2 subspecies duplicates (42 -> 40)
+mv sequence.fasta anatidae_mitogenomes_raw.fasta
+awk '/^>/{skip = ($0 ~ /NC_039888|NC_017604/)} !skip' \
+    anatidae_mitogenomes_raw.fasta > anatidae_mitogenomes.fasta
+grep -c ">" anatidae_mitogenomes.fasta   # 40
+```
+
+# 3. Rotate circular genomes to a common start
+
+GenBank mitogenomes start at different points on the circle. Each genome was
+rotated so that it starts 400 bp before a conserved 60-bp anchor in 12S rRNA
+(taken from *Aythya fuligula*), found by minimum mismatch. Headers were
+shortened to `Genus_species`.
+
+```{bash rotate, eval=FALSE}
+python3 - <<'EOF'
+recs = []; h = None; s = []
+for l in open("anatidae_mitogenomes.fasta"):
+    l = l.strip()
+    if l.startswith(">"):
+        if h: recs.append((h, "".join(s)))
+        h = l; s = []
+    else:
+        s.append(l)
+recs.append((h, "".join(s)))
+name = lambda h: h.split()[1] + "_" + h.split()[2]
+ref_seq = dict((name(h), q) for h, q in recs)["Aythya_fuligula"]
+off = 400
+ref = ref_seq[off:off + 60]
+with open("mito_40_rotated.fasta", "w") as out:
+    for h, seq in recs:
+        L = len(seq); ss = seq + seq[:60]
+        best = min(range(L), key=lambda i: sum(a != b for a, b in zip(ref, ss[i:i + 60])))
+        st = (best - off) % L
+        rot = seq[st:] + seq[:st]
+        out.write(">" + name(h) + "\n" +
+                  "\n".join(rot[i:i + 70] for i in range(0, L, 70)) + "\n")
+EOF
+```
+
+# 4. Remove misidentified record, align, trim, build tree (Terminal)
+
+*Tadorna tadorna* (NC_024750.1) was nearly identical to *Anas platyrhynchos*
+(about 99% shared 20-mers, same length, top BLAST hits in *Anas*) and was excluded.
+
+```{bash tree, eval=FALSE}
+conda activate ducks
+
+# Remove T. tadorna (40 -> 39)
+awk '/^>/{skip=($0==">Tadorna_tadorna")} !skip' mito_40_rotated.fasta > mito_39.fasta
+grep -c ">" mito_39.fasta   # 39
+
+# Align (MAFFT FFT-NS-i)
+mafft --maxiterate 1000 --thread -1 mito_39.fasta > aln_39.fasta
+
+# Trim
+trimal -in aln_39.fasta -out aln_39_trimmed.fasta -automated1
+
+# Alignment lengths
+awk '/^>/{if(n++)exit;next}{l+=length}END{print l}' aln_39.fasta
+awk '/^>/{if(n++)exit;next}{l+=length}END{print l}' aln_39_trimmed.fasta
+
+# ML tree: ModelFinder + 1,000 ultrafast bootstraps
+iqtree3 -s aln_39_trimmed.fasta -m MFP -B 1000 \
+    -o Dendrocygna_javanica -T AUTO --prefix run1_39
+
+# Trait file for the 39 species
+grep -v "Tadorna tadorna" crest_traits.csv > crest_traits_39.csv
+```
+
+# 5. Ancestral state reconstruction (R)
+
+## Load packages, tree, and traits
+
+```{r load}
+library(ape)
+library(phytools)
+
+tree <- read.tree("run1_39.treefile")
+tree <- root(tree, "Dendrocygna_javanica", resolve.root = TRUE)
+tree$edge.length[tree$edge.length == 0] <- 1e-6   # avoid zero-length root edge
+
+traits <- read.csv("crest_traits_39.csv")
+traits$species <- gsub(" ", "_", traits$species)
+traits <- traits[traits$species %in% tree$tip.label, ]
+
+nrow(traits)                              # 39
+setdiff(tree$tip.label, traits$species)   # character(0)
+```
+
+## Helper: fit models and compare AIC
+
+```{r helper}
+compare_models <- function(tree, x, models) {
+  fits <- lapply(models, function(m) fitMk(tree, x, model = m))
+  names(fits) <- models
+  tab <- data.frame(model  = models,
+                    logLik = sapply(fits, function(f) as.numeric(logLik(f))),
+                    AIC    = sapply(fits, AIC))
+  tab$dAIC <- tab$AIC - min(tab$AIC)
+  tab[order(tab$AIC), ]
+}
+```
+
+## Analysis A: binary coding (0 = no crest, 1 = crest)
+
+```{r binary-models}
+crest_bin <- setNames(factor(traits$crest_binary, levels = c("0", "1")),
+                      traits$species)
+table(crest_bin)
+
+aic_bin <- compare_models(tree, crest_bin, c("ER", "ARD"))
+aic_bin
+
+# Use the simpler model (ER) unless ARD is better by more than 2 AIC units
+best_bin <- if (aic_bin$model[1] == "ARD" && aic_bin$dAIC[2] > 2) "ARD" else "ER"
+best_bin
+```
+
+```{r binary-asr, fig.height=9, fig.width=8}
+asr_bin <- ace(crest_bin, tree, type = "discrete", model = best_bin)
+cols_bin <- c("0" = "grey80", "1" = "darkorange")
+
+plotTree(tree, fsize = 0.6, ftype = "i", offset = 0.6)
+nodelabels(pie = asr_bin$lik.anc, piecol = cols_bin, cex = 0.35)
+tiplabels(pie = to.matrix(crest_bin[tree$tip.label], c("0", "1")),
+          piecol = cols_bin, cex = 0.25)
+legend("bottomleft", legend = c("No crest", "Crest"),
+       fill = cols_bin, bty = "n")
+title(paste("Binary coding,", best_bin, "model"))
+```
+
+```{r binary-simmap}
+set.seed(1)
+sm_bin <- make.simmap(tree, crest_bin, model = best_bin, nsim = 500)
+sum_bin <- summary(sm_bin)
+sum_bin
+colMeans(sum_bin$count)   # "0,1" = mean gains, "1,0" = mean losses
+```
+
+## Analysis B: three-state coding (0 = none, 1 = one sex, 2 = both sexes)
+
+```{r multi-models}
+crest_multi <- setNames(factor(traits$crest_multistate, levels = c("0", "1", "2")),
+                        traits$species)
+table(crest_multi)
+
+aic_multi <- compare_models(tree, crest_multi, c("ER", "SYM", "ARD"))
+aic_multi
+
+# Pick the lowest-AIC model; prefer a simpler one if within 2 AIC units
+simple_order <- c("ER", "SYM", "ARD")
+ok <- aic_multi$model[aic_multi$dAIC <= 2]
+best_multi <- simple_order[simple_order %in% ok][1]
+best_multi
+```
+
+```{r multi-asr, fig.height=9, fig.width=8}
+asr_multi <- ace(crest_multi, tree, type = "discrete", model = best_multi)
+cols_multi <- c("0" = "grey80", "1" = "skyblue", "2" = "darkorange")
+
+plotTree(tree, fsize = 0.6, ftype = "i", offset = 0.6)
+nodelabels(pie = asr_multi$lik.anc, piecol = cols_multi, cex = 0.35)
+tiplabels(pie = to.matrix(crest_multi[tree$tip.label], c("0", "1", "2")),
+          piecol = cols_multi, cex = 0.25)
+legend("bottomleft",
+       legend = c("No crest", "Crest in one sex", "Crest in both sexes"),
+       fill = cols_multi, bty = "n")
+title(paste("Three-state coding,", best_multi, "model"))
+```
+
+```{r multi-simmap}
+set.seed(1)
+sm_multi <- make.simmap(tree, crest_multi, model = best_multi, nsim = 500)
+sum_multi <- summary(sm_multi)
+sum_multi
+colMeans(sum_multi$count)
+```
+
+# 6. Compare the two codings
+
+## Number of crest gains
+
+```{r compare-gains}
+cb <- colMeans(sum_bin$count)
+cm <- colMeans(sum_multi$count)
+
+gains <- data.frame(
+  coding = c("Binary", "Three-state"),
+  model  = c(best_bin, best_multi),
+  mean_gains = c(cb["0,1"],
+                 sum(cm[c("0,1", "0,2")], na.rm = TRUE)),
+  mean_losses = c(cb["1,0"],
+                  sum(cm[c("1,0", "2,0")], na.rm = TRUE))
+)
+gains
+```
+
+## Reconstructed states at key nodes
+
+```{r key-nodes}
+key_nodes <- list(
+  "All Anatidae (root)"  = c("Dendrocygna_javanica", "Anas_platyrhynchos"),
+  "True ducks"           = c("Anas_platyrhynchos", "Mergus_squamatus"),
+  "Mergansers (Mergus)"  = c("Mergus_squamatus", "Mergus_merganser"),
+  "Sea ducks"            = c("Mergus_squamatus", "Somateria_spectabilis"),
+  "Aix + Cairina"        = c("Aix_galericulata", "Cairina_moschata"),
+  "Diving ducks"         = c("Aythya_fuligula", "Netta_rufina")
+)
+
+node_states <- function(asr, tips) {
+  node <- getMRCA(tree, tips)
+  round(asr$lik.anc[node - Ntip(tree), ], 3)
+}
+
+bin_tab   <- t(sapply(key_nodes, node_states, asr = asr_bin))
+multi_tab <- t(sapply(key_nodes, node_states, asr = asr_multi))
+
+bin_tab     # probability of each state, binary
+multi_tab   # probability of each state, three-state
+```
+
+## Side-by-side figure
+
+```{r side-by-side, fig.height=9, fig.width=14}
+par(mfrow = c(1, 2))
+
+plotTree(tree, fsize = 0.5, ftype = "i", offset = 0.6)
+nodelabels(pie = asr_bin$lik.anc, piecol = cols_bin, cex = 0.3)
+tiplabels(pie = to.matrix(crest_bin[tree$tip.label], c("0", "1")),
+          piecol = cols_bin, cex = 0.2)
+title("A. Binary")
+
+plotTree(tree, fsize = 0.5, ftype = "i", offset = 0.6)
+nodelabels(pie = asr_multi$lik.anc, piecol = cols_multi, cex = 0.3)
+tiplabels(pie = to.matrix(crest_multi[tree$tip.label], c("0", "1", "2")),
+          piecol = cols_multi, cex = 0.2)
+title("B. Three-state")
+
+par(mfrow = c(1, 1))
+```
+
+# 7. Save figures
+
+```{r save, eval=FALSE}
+pdf("fig2_asr_binary.pdf", width = 8, height = 10)
+plotTree(tree, fsize = 0.6, ftype = "i", offset = 0.6)
+nodelabels(pie = asr_bin$lik.anc, piecol = cols_bin, cex = 0.35)
+tiplabels(pie = to.matrix(crest_bin[tree$tip.label], c("0", "1")),
+          piecol = cols_bin, cex = 0.25)
+legend("bottomleft", legend = c("No crest", "Crest"), fill = cols_bin, bty = "n")
+dev.off()
+
+pdf("fig3_asr_threestate.pdf", width = 8, height = 10)
+plotTree(tree, fsize = 0.6, ftype = "i", offset = 0.6)
+nodelabels(pie = asr_multi$lik.anc, piecol = cols_multi, cex = 0.35)
+tiplabels(pie = to.matrix(crest_multi[tree$tip.label], c("0", "1", "2")),
+          piecol = cols_multi, cex = 0.25)
+legend("bottomleft",
+       legend = c("No crest", "Crest in one sex", "Crest in both sexes"),
+       fill = cols_multi, bty = "n")
+dev.off()
+```
+
+# Session info
+
+```{r session}
+sessionInfo()
+```
